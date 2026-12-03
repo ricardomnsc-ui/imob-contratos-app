@@ -2573,6 +2573,7 @@ function renderGerar() {
           <div class="field"><label>Data do contrato</label><input name="data" type="date" /></div>
           <div class="field"><label>Foro (opcional, usa o padrão se vazio)</label><input name="foro" /></div>
         </div>
+        ${campoRubricas('name="rubricas" id="chkRubricas"')}
 
       </section>
 
@@ -2716,6 +2717,7 @@ function renderGerar() {
   el.querySelector("#anuenteSection").style.display = state.tipo === "compra_venda" ? "" : "none";
   el.querySelector("#labelVendedores").textContent = isLocacao ? "Locador(es)" : "Vendedor(es)";
   el.querySelector("#labelCompradores").textContent = isLocacao ? "Locatário(s)" : "Comprador(es)";
+  el.querySelector("#chkRubricas").addEventListener("change", (e) => { if (e.isTrusted) lembrarRubricas(e.target.checked); });
   if (isLocacao) {
     // Administração e seguro incêndio independem da garantia. Ficavam ligados
     // só no ramo da caução, então esses dois campos não abriam no contrato
@@ -2917,6 +2919,7 @@ function montarRevisao() {
       ${bloco("Valores", 3, `<ul class="rev-lista">${valores.filter(Boolean).map(v => `<li>${v}</li>`).join("")}</ul>`)}
       ${bloco("Cláusulas", 4, `<ul class="rev-lista">${[
         d.data ? `Assinatura em ${dataBR(d.data)}` : "Data do contrato em branco",
+        d.rubricas ? "Com linha de rubrica em cada página" : "Sem linha de rubrica (assinatura digital)",
         d.clausulaEspecial ? "Com cláusula especial" : "",
         loc && d.administracao && d.administracao.ativa ? `Administrado pela imobiliária (${String(d.administracao.taxaPercentual).replace(".", ",")}%)` : "",
       ].filter(Boolean).map(v => `<li>${v}</li>`).join("")}</ul>`)}
@@ -3120,6 +3123,7 @@ function montarDadosContrato(form) {
   const dados = { tipo: state.tipo, layout: state.layout, generoConfirmado: true };
   dados.data = getByPath(fd, "data");
   dados.foro = getByPath(fd, "foro");
+  dados.rubricas = fd.get("rubricas") === "on";
   dados.imovel = {
     endereco: getByPath(fd, "imovel.endereco"),
     matricula: getByPath(fd, "imovel.matricula"),
@@ -4268,6 +4272,7 @@ function renderDocumentos() {
         ${secoes}
         <div class="section-title">Data do documento</div>
         <div class="grid"><div class="field"><label>Data</label><input data-f="data" type="date" /></div></div>
+        ${DOCS_COM_RUBRICA.has(state.docTipo) ? campoRubricas('id="docRubricas"') : ""}
         ${state.docTipo === "checklist_documentos" ? `
         <div class="section-title">Enviar para o cliente</div>
         <p class="hint" style="margin-top:-8px;margin-bottom:10px">A mesma lista em texto, pra colar no WhatsApp ou no e-mail — sem precisar mandar anexo. Escolhendo uma das partes, vai só o que é dela.</p>
@@ -4346,6 +4351,9 @@ function renderDocumentos() {
     });
   }
 
+  const docRub = el.querySelector("#docRubricas");
+  if (docRub) docRub.addEventListener("change", () => lembrarRubricas(docRub.checked));
+
   el.querySelectorAll("[data-doc]").forEach(b => b.addEventListener("click", () => {
     state.docTipo = b.dataset.doc;
     renderDocumentos();
@@ -4360,10 +4368,34 @@ function renderDocumentos() {
       if (inp.type === "number") v = v === "" ? "" : parseFloat(v);
       setPath(dados, inp.dataset.f, v);
     });
+    const chkRub = form.querySelector("#docRubricas");
+    if (chkRub) dados.rubricas = chkRub.checked;
     const formato = (e.submitter && e.submitter.dataset.formato) || "docx";
     const buttons = form.querySelectorAll('button[type="submit"]');
     await gerarEBaixar(dados, formato, e.submitter, buttons, { sucesso: `${schema.nome} gerado(a) com sucesso!` });
   });
+}
+
+// Rubrica em cada página é coisa de contrato assinado no papel. Na assinatura
+// digital a assinatura já cobre o documento inteiro, então o padrão é sem. A
+// escolha fica lembrada neste navegador: quem assina no papel costuma assinar
+// sempre no papel.
+const DOCS_COM_RUBRICA = new Set(["distrato_locacao", "autorizacao_venda", "contrato_exclusividade"]);
+function rubricasPadrao() {
+  try { return localStorage.getItem("rubricas") === "sim"; } catch (e) { return false; }
+}
+function lembrarRubricas(ligado) {
+  try { localStorage.setItem("rubricas", ligado ? "sim" : "nao"); } catch (e) { /* aba anônima: vale só nesta sessão */ }
+}
+function campoRubricas(atributos) {
+  return `
+        <div class="field" style="margin-top:6px;margin-bottom:2px">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer">
+            <input type="checkbox" ${atributos} style="width:auto"${rubricasPadrao() ? " checked" : ""} />
+            Linha de rubrica no rodapé de cada página
+          </label>
+        </div>
+        <p class="hint" style="margin-top:0">Para assinatura no papel, em que cada parte rubrica todas as folhas. Na assinatura digital (gov.br, ZapSign, DocuSign) não precisa: a assinatura já vale para o documento inteiro.</p>`;
 }
 
 function setPath(obj, path, value) {

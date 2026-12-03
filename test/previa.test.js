@@ -8,7 +8,7 @@
 const { test, describe } = require("node:test");
 const assert = require("node:assert/strict");
 const JSZip = require("jszip");
-const { gerarContrato, extrairTextoDocx } = require("../lib/generator");
+const { gerarContrato, extrairTextoDocx, rubricasDoSalvo } = require("../lib/generator");
 const { docxParaHtml } = require("../lib/previa");
 const { BASE, BRANDING, dados } = require("./fixtures");
 
@@ -49,7 +49,7 @@ describe("prévia", () => {
   });
 
   test("mostra o rodapé com as rubricas uma vez, no fim", async () => {
-    const { html } = await docxParaHtml(await gerarContrato(novo("locacao_caucao"), BRANDING));
+    const { html } = await docxParaHtml(await gerarContrato(novo("locacao_caucao", { rubricas: true }), BRANDING));
     const rod = html.slice(html.indexOf('<footer class="rod">'));
     assert.match(semTags(rod), /RUBRICAS JBS MCL .*Página X de Y/);
   });
@@ -64,6 +64,7 @@ async function rodape(tipo, extra) {
 describe("rubricas no rodapé", () => {
   test("locação com fiador: locador, locatário, fiador, cônjuge e administradora", async () => {
     const t = await rodape("locacao_fiador", {
+      rubricas: true,
       garantiaTipo: "fiador",
       fiadores: [{ ...BASE.fiadores[0], conjugeNome: "Rita de Cássia Costa" }],
       administracao: { ativa: true, taxaPercentual: 10 },
@@ -73,12 +74,36 @@ describe("rubricas no rodapé", () => {
   });
 
   test("compra e venda inclui o anuente", async () => {
-    const t = await rodape("compra_venda", { anuentes: [{ nome: "Ana Paula Rocha", genero: "f", tipoAnuencia: "conjuge" }] });
+    const t = await rodape("compra_venda", { rubricas: true, anuentes: [{ nome: "Ana Paula Rocha", genero: "f", tipoAnuencia: "conjuge" }] });
     for (const ini of ["JBS", "MCL", "APR"]) assert.ok(t.split(" ").includes(ini), `faltou a rubrica ${ini}`);
   });
 
   test("ficha e checklist não levam rubrica", async () => {
-    assert.ok(!/RUBRICAS/.test(await rodape("ficha_visita")));
-    assert.ok(!/RUBRICAS/.test(await rodape("checklist_documentos", { negocio: "locacao" })));
+    assert.ok(!/RUBRICAS/.test(await rodape("ficha_visita", { rubricas: true })));
+    assert.ok(!/RUBRICAS/.test(await rodape("checklist_documentos", { negocio: "locacao", rubricas: true })));
+  });
+
+  test("sem pedir, não sai rubrica (assinatura digital) — a numeração continua", async () => {
+    for (const extra of [{}, { rubricas: false }]) {
+      const t = await rodape("locacao_caucao", extra);
+      assert.ok(!/RUBRICAS/.test(t), `saiu rubrica sem pedir: ${t}`);
+      assert.match(t, /Página/);
+    }
+    const { html } = await docxParaHtml(await gerarContrato(novo("compra_venda"), BRANDING));
+    assert.ok(!/RUBRICAS/.test(semTags(html)), "a prévia mostrou rubrica sem pedir");
+  });
+
+  test("documento avulso que é instrumento também respeita a escolha", async () => {
+    const extra = { proprietario: { nome: "João Batista de Souza" } };
+    assert.match(await rodape("autorizacao_venda", { ...extra, rubricas: true }), /RUBRICAS JBS/);
+    assert.ok(!/RUBRICAS/.test(await rodape("autorizacao_venda", extra)));
+  });
+
+  test("contrato salvo antes da opção reabre como foi gerado", () => {
+    assert.equal(rubricasDoSalvo({ tipo: "compra_venda" }, "2026-11-20T10:00:00.000Z").rubricas, false);
+    assert.equal(rubricasDoSalvo({ tipo: "compra_venda" }, "2026-11-28T10:00:00.000Z").rubricas, true);
+    assert.equal(rubricasDoSalvo({ tipo: "compra_venda", rubricas: false }, "2026-11-28T10:00:00.000Z").rubricas, false);
+    assert.equal(rubricasDoSalvo({ tipo: "compra_venda" }, undefined).rubricas, false);
+    assert.equal(rubricasDoSalvo(null, "2026-11-28"), null);
   });
 });

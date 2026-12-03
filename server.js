@@ -10,7 +10,7 @@ const FileStore = require("session-file-store")(session);
 const bcrypt = require("bcryptjs");
 const multer = require("multer");
 const { nanoid } = require("nanoid");
-const { gerarContrato, extrairTextoDocx, checklistEmTexto } = require("./lib/generator");
+const { gerarContrato, extrairTextoDocx, checklistEmTexto, rubricasDoSalvo } = require("./lib/generator");
 const { docxParaHtml } = require("./lib/previa");
 const { convertDocxToPdf } = require("./lib/pdf");
 const store = require("./lib/store");
@@ -1619,7 +1619,7 @@ app.get("/api/dashboard/contratos/:id/dados", requireAuth, async (req, res) => {
       error: "Este contrato foi gerado antes de o sistema passar a guardar os dados, então não dá para editar. Gere um novo.",
     });
   }
-  res.json({ id: contrato.id, criadoEm: contrato.criadoEm, dados: contrato.dados });
+  res.json({ id: contrato.id, criadoEm: contrato.criadoEm, dados: rubricasDoSalvo(contrato.dados, contrato.criadoEm) });
 });
 
 // Reabre um contrato do histórico. Em vez de guardar o arquivo, guardamos os
@@ -1639,7 +1639,7 @@ app.get("/api/dashboard/contratos/:id/documento", requireAuth, async (req, res) 
     const tenant = await store.getTenant(req.user.tenantId);
     if (!tenant) return res.status(404).json({ error: "Imobiliária não encontrada" });
 
-    let buffer = await gerarContrato(contrato.dados, brandingDoTenant(tenant));
+    let buffer = await gerarContrato(rubricasDoSalvo(contrato.dados, contrato.criadoEm), brandingDoTenant(tenant));
     const querPdf = req.query.formato === "pdf";
     // Content-Disposition não aceita acento: "Contrato de Locação" viraria
     // "Contrato de Loca??o" no nome do arquivo baixado.
