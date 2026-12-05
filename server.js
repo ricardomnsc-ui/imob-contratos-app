@@ -454,7 +454,7 @@ app.post("/api/auth/signup", authLimiter, async (req, res) => {
     await store.setTenant(tenantId, {
       nome: imobiliariaNome,
       creci: "", cnpj: "", email: emailNorm, endereco: "",
-      cidade: "Natal", foroPadrao: "Natal/RN", corPrimaria: "0D1B2A", logoPath: null,
+      cidade: "", foroPadrao: "", corPrimaria: "0D1B2A", logoPath: null,
       plano: "gratis", usoMensal: {}, usoIaMensal: {},
     });
 
@@ -725,7 +725,10 @@ const CAMPOS_IMOBILIARIA = [
   "pixChave", "bancoNome", "bancoAgencia", "bancoConta", "bancoTipoConta", "bancoTitular",
 ];
 
-const PADRAO_IMOBILIARIA = { cidade: "Natal", foroPadrao: "Natal/RN", corPrimaria: "0D1B2A", tipoConta: "imobiliaria" };
+// Cidade e foro não têm padrão: um padrão fixo punha a comarca errada no
+// contrato de quem não é dessa cidade. Em branco, o contrato mostra
+// "(a confirmar)" e a prévia aponta o que falta preencher.
+const PADRAO_IMOBILIARIA = { corPrimaria: "0D1B2A", tipoConta: "imobiliaria" };
 
 app.post("/api/tenant", requireAuth, upload.single("logo"), async (req, res) => {
   // Aqui moram PIX, banco, agência e conta da imobiliária — a conta que entra

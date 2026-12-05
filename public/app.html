@@ -1647,8 +1647,8 @@ function renderConfig() {
           <div class="field"><label>CNPJ</label><input name="cnpj" value="${t.cnpj || ""}" placeholder="00.000.000/0001-00" /></div>
           <div class="field"><label>E-mail</label><input name="email" type="email" value="${t.email || ""}" placeholder="contato@imobiliaria.com.br" /></div>
           <div class="field"><label>Endereço completo</label><input name="endereco" value="${t.endereco || ""}" placeholder="Rua X, nº 000, Bairro, Cidade/UF" /></div>
-          <div class="field"><label>Cidade (para "Cidade, data")</label><input name="cidade" value="${t.cidade || "Natal"}" /></div>
-          <div class="field"><label>Foro padrão</label><input name="foroPadrao" value="${t.foroPadrao || "Natal/RN"}" /></div>
+          <div class="field"><label>Cidade (para "Cidade, data")</label><input name="cidade" value="${t.cidade || ""}" placeholder="Ex.: São Paulo" /></div>
+          <div class="field"><label>Foro padrão</label><input name="foroPadrao" value="${t.foroPadrao || ""}" placeholder="Ex.: São Paulo/SP" /></div>
           <div class="field"><label for="corMarca">Cor da marca</label>
             <div class="cor-campo">
               <input id="corMarca" name="corPrimaria" type="color" value="#${escapeHtml(t.corPrimaria || "0D1B2A")}" />
