@@ -606,7 +606,7 @@
     <figure class="integra" style="margin-left:0;margin-right:0" aria-label="O que entra e o que sai do Minutei CRM">
       <p class="integra-rot">Entra</p>
       <ul class="entra">
-        <li><b>Jetimob</b><span>imóveis, fotos e proprietários</span></li>
+        <li><b>Sistema atual</b><span>imóveis, fotos e proprietários</span></li>
         <li><b>Planilha e CSV</b><span>contatos e contratos de aluguel</span></li>
         <li><b>Instagram e Facebook</b><span>leads dos anúncios</span></li>
         <li><b>Seu site</b><span>contato de quem visitou</span></li>
@@ -622,7 +622,7 @@
       </ul>
     </figure>
     <ul class="migra-lista">
-      <li><h3>Imóveis com fotos</h3><p>Quem vem do Jetimob conecta a chave da API e a carteira chega inteira: fotos, características, valores, proprietários e até os imóveis desativados.</p></li>
+      <li><h3>Imóveis com fotos</h3><p>Se o sistema que você usa já tem integração com o Minutei, basta conectar a chave de acesso e a carteira chega inteira: fotos, características, valores, proprietários e até os imóveis desativados. Pergunte na conversa se o seu está na lista.</p></li>
       <li><h3>Contatos e contratos</h3><p>Pessoas pela planilha exportada do sistema antigo, sem duplicar quem já existe. Contratos de aluguel por CSV.</p></li>
       <li><h3>Portais sem apagão</h3><p>Dá para conferir o feed novo lado a lado com o atual antes de trocar. Anúncios e destaques seguem no ar.</p></li>
     </ul>
@@ -709,7 +709,7 @@
           <li>Vendas, locações, divisão de comissão e esteira</li>
           <li>Administração de aluguel, cauções e conciliação do extrato</li>
           <li>Painel Hoje, metas, relatórios, marketing e copiloto de IA</li>
-          <li>Importação completa do Jetimob, com fotos e proprietários</li>
+          <li>Importação da carteira com fotos e proprietários, direto do sistema anterior</li>
         </ul>
       </div>
       <div>
@@ -731,7 +731,7 @@
     <div>
       <h2 id="conversa-t">Prefere que a gente te mostre?</h2>
       <p class="lead">Deixe seu contato e a gente chama você no WhatsApp para uma conversa de 20 minutos, com a tela aberta, usando imóveis parecidos com os seus.</p>
-      <p class="lead">Se você vem do Jetimob, já dá para sair da conversa com a carteira importada no seu teste.</p>
+      <p class="lead">Se você já usa outro sistema, a gente vê na conversa o melhor caminho para trazer a sua carteira para o teste.</p>
     </div>
     <form class="ficha" id="ficha" novalidate>
       <div class="campo inteiro"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required maxlength="120" /></div>
@@ -740,8 +740,7 @@
       <div class="campo inteiro"><label for="f-imob">Imobiliária ou CRECI <small>(opcional)</small></label><input id="f-imob" name="imobiliaria" autocomplete="organization" maxlength="160" /></div>
       <div class="campo"><label for="f-pessoas">Pessoas na operação</label>
         <select id="f-pessoas" name="pessoas"><option value="">Escolha</option><option>Só eu</option><option>2 a 5</option><option>6 a 15</option><option>Mais de 15</option></select></div>
-      <div class="campo"><label for="f-sistema">Usa hoje</label>
-        <select id="f-sistema" name="sistema"><option value="">Escolha</option><option>Jetimob</option><option>Vista</option><option>Imoview</option><option>Kenlo</option><option>Planilha</option><option>Nenhum</option><option>Outro</option></select></div>
+      <div class="campo"><label for="f-sistema">Sistema que usa hoje <small>(opcional)</small></label><input id="f-sistema" name="sistema" placeholder="CRM, planilha ou nenhum" maxlength="80" /></div>
       <div class="isca" aria-hidden="true"><label for="f-site">Site</label><input id="f-site" name="site" tabindex="-1" autocomplete="off" /></div>
       <p class="ficha-msg" id="ficha-msg" role="status" aria-live="polite"></p>
       <button class="btn btn-acao btn-lg" type="submit" id="ficha-btn">Quero que me chamem</button>
@@ -758,8 +757,8 @@
       <details><summary>O que acontece no fim dos 14 dias?</summary><p>Nada é cobrado sozinho, porque você não deixou cartão. O sistema passa a ficar só para leitura, com tudo o que você cadastrou, e volta a gravar assim que você assina. Nada é apagado.</p></details>
       <details><summary>O site da imobiliária já vem incluso?</summary><p>Sim, em todos os planos. Ele é montado a partir do seu cadastro de imóveis, com a sua marca, e todo contato feito nele entra no CRM. A gente configura o seu domínio com você.</p></details>
       <details><summary>Quais portais recebem meus anúncios?</summary><p>O feed segue o padrão VRSync, lido pelo Canal Pro, que publica no ZAP Imóveis, Viva Real e OLX, com destaques e super destaques dentro do limite contratado no portal. O feed para o Chaves na Mão é o próximo da fila.</p></details>
-      <details><summary>Os leads chegam sozinhos no CRM?</summary><p>Os do seu site e dos anúncios do Instagram e Facebook, sim: caem direto na roleta. Os dos portais chegam hoje pela integração com o Jetimob, e a recepção direta do Canal Pro é a próxima entrega.</p></details>
-      <details><summary>Consigo trazer meus dados do sistema que uso hoje?</summary><p>Sim. Do Jetimob, a carteira vem pela integração, com fotos, proprietários e imóveis desativados. Contatos entram pela planilha exportada do sistema antigo, e contratos de aluguel por CSV.</p></details>
+      <details><summary>Os leads chegam sozinhos no CRM?</summary><p>Os do seu site e dos anúncios do Instagram e Facebook, sim: caem direto na roleta. Os dos portais, por enquanto, chegam pelo sistema que você já usa, quando ele tem integração com o Minutei. A recepção direta do Canal Pro, sem intermediário, é a próxima entrega.</p></details>
+      <details><summary>Consigo trazer meus dados do sistema que uso hoje?</summary><p>Sim. Se o seu sistema tem integração com o Minutei, a carteira vem inteira, com fotos, proprietários e imóveis desativados. Contatos entram pela planilha exportada do sistema antigo, e contratos de aluguel por CSV.</p></details>
       <details><summary>O preço de fundador sobe depois?</summary><p>Não, enquanto a sua assinatura seguir ativa. A tabela cheia vale para quem chegar depois de 31 de março de 2027. Se cancelar e voltar mais tarde, aí entra pela tabela nova.</p></details>
       <details><summary>Meus dados ficam misturados com os de outra imobiliária?</summary><p>Não. Cada imobiliária tem sua área isolada, validada no servidor a cada leitura e escrita, com backup diário. Se a assinatura vencer, nada é apagado: o sistema fica só para leitura até você regularizar.</p></details>
       <details><summary>Se eu sair, levo meus dados?</summary><p>Vendas, locações e contratos de administração saem em planilha (CSV) pelo próprio sistema, com um clique. E mesmo com a assinatura vencida, tudo continua visível para consulta.</p></details>

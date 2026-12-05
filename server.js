@@ -399,7 +399,7 @@ app.post("/api/interesse", interesseLimiter, async (req, res) => {
   };
   const digitos = dados.whatsapp.replace(/\D/g, "");
   if (dados.nome.length < 2) return res.status(400).json({ error: "Diga seu nome para a gente saber com quem falar." });
-  if (digitos.length < 10 || digitos.length > 13) return res.status(400).json({ error: "Confira o WhatsApp: use DDD e número, como 84 99999-9999." });
+  if (digitos.length < 10 || digitos.length > 13) return res.status(400).json({ error: "Confira o WhatsApp: use DDD e número, como 11 99999-9999." });
   if (dados.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(dados.email)) return res.status(400).json({ error: "Confira o e-mail ou deixe em branco." });
   try {
     await store.addInteressado(crypto.randomUUID(), dados);
