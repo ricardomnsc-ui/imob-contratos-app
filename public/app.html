@@ -989,7 +989,7 @@ function renderAuth() {
         ${plano ? `<p class="hint" style="background:var(--brand-soft);color:var(--brand-text);padding:8px 12px;border-radius:8px;font-weight:600">Plano ${plano.nome} — ${state.pendingCiclo === "anual" ? plano.precoAnual : plano.preco}. Depois de criar a conta, você vai para o pagamento.</p>` : ""}
         <form id="authForm">
           ${isSignup ? `
-            <div class="field"><label>Nome da imobiliária *</label><input name="imobiliariaNome" required placeholder="Ex.: Imob Gest Imobiliária LTDA" /></div>
+            <div class="field"><label>Nome da imobiliária *</label><input name="imobiliariaNome" required placeholder="Ex.: Sua Imobiliária LTDA" /></div>
             <div class="field"><label>Seu nome</label><input name="nome" placeholder="Nome do responsável" /></div>
           ` : ""}
           <div class="field"><label>E-mail *</label><input name="email" type="email" required /></div>
@@ -1642,8 +1642,8 @@ function renderConfig() {
       <form id="tenantForm">
         <input type="hidden" name="tipoConta" value="${t.tipoConta || "imobiliaria"}" />
         <div class="grid">
-          <div class="field"><label>${t.tipoConta === "corretor" ? "Seu nome / nome fantasia *" : "Nome da imobiliária *"}</label><input name="nome" required value="${t.nome || ""}" placeholder="${t.tipoConta === "corretor" ? "Ex.: Ricardo Nascimento Corretor de Imóveis" : "Ex.: Imob Gest Imobiliária LTDA"}" /></div>
-          <div class="field"><label>CRECI</label><input name="creci" value="${t.creci || ""}" placeholder="8726-J" /></div>
+          <div class="field"><label>${t.tipoConta === "corretor" ? "Seu nome / nome fantasia *" : "Nome da imobiliária *"}</label><input name="nome" required value="${t.nome || ""}" placeholder="${t.tipoConta === "corretor" ? "Ex.: Maria Souza Corretor de Imóveis" : "Ex.: Sua Imobiliária LTDA"}" /></div>
+          <div class="field"><label>CRECI</label><input name="creci" value="${t.creci || ""}" placeholder="12345-J" /></div>
           <div class="field"><label>CNPJ</label><input name="cnpj" value="${t.cnpj || ""}" placeholder="00.000.000/0001-00" /></div>
           <div class="field"><label>E-mail</label><input name="email" type="email" value="${t.email || ""}" placeholder="contato@imobiliaria.com.br" /></div>
           <div class="field"><label>Endereço completo</label><input name="endereco" value="${t.endereco || ""}" placeholder="Rua X, nº 000, Bairro, Cidade/UF" /></div>
@@ -1867,7 +1867,7 @@ function pessoaFields(prefix, idx, tipoLabel) {
         <!-- Campos exclusivos de pessoa física -->
         <div class="field" data-pf><label>Gênero *</label><select data-f="genero" data-genero required title="Define a concordância no contrato: o LOCADOR / a LOCADORA"><option value="">Selecione</option><option value="m">Masculino</option><option value="f">Feminino</option></select></div>
         <div class="field" data-pf><label>CPF *</label><input data-f="cpf" placeholder="000.000.000-00" required /></div>
-        <div class="field" data-pf><label>RG (opcional)</label><input data-f="rg" placeholder="1.234.567 SSP/RN" /></div>
+        <div class="field" data-pf><label>RG (opcional)</label><input data-f="rg" placeholder="12.345.678-9 SSP/SP" /></div>
         <div class="field" data-pf><label>Estado civil</label>
           <select data-f="estadoCivil">
             <option value="solteiro(a)">Solteiro(a)</option>
@@ -2327,7 +2327,7 @@ function renderGerar() {
           <div class="field"><label>Matrícula (opcional)</label><input name="imovel.matricula" /></div>
         </div>
         <div class="grid">
-          <div class="field"><label>Bairro (opcional, alimenta o dashboard)</label><input name="imovel.bairro" placeholder="Ex.: Candelária" /></div>
+          <div class="field"><label>Bairro (opcional, alimenta o dashboard)</label><input name="imovel.bairro" placeholder="Ex.: Centro" /></div>
           <div class="field"><label>Tipo de imóvel</label>
             <select name="imovel.tipoUso">
               <option value="residencial">Residencial</option>
@@ -3937,7 +3937,7 @@ function camposPessoa(prefixo) {
     { name: `${prefixo}.nome`, label: "Nome completo", labelPJ: "Razão social", req: true },
     { name: `${prefixo}.genero`, label: "Gênero", tipo: "select", opts: ["Masculino", "Feminino"], vals: ["m", "f"], grupo: "pf", vazio: true, req: true, genero: `${prefixo}.nome` },
     { name: `${prefixo}.cpf`, label: "CPF", ph: "000.000.000-00", grupo: "pf" },
-    { name: `${prefixo}.rg`, label: "RG / órgão emissor", ph: "1.234.567 SSP/RN", grupo: "pf" },
+    { name: `${prefixo}.rg`, label: "RG / órgão emissor", ph: "12.345.678-9 SSP/SP", grupo: "pf" },
     { name: `${prefixo}.estadoCivil`, label: "Estado civil", tipo: "select", opts: EC_OPTS, grupo: "pf" },
     { name: `${prefixo}.profissao`, label: "Profissão", grupo: "pf" },
     { name: `${prefixo}.nacionalidade`, label: "Nacionalidade", valor: "Brasileiro(a)", grupo: "pf" },
