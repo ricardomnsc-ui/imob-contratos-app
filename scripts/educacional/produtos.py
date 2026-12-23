@@ -466,7 +466,6 @@ PRODUTOS = [
     ],
     "oferta": ["Book em PDF com 41 páginas", "Cinco fichas em A4 para imprimir"],
     "faq": [
-      ("Quando fica à venda?", "Assim que a leitura final terminar. Deixe o seu e-mail para ser avisado."),
       ("Combina com as planilhas?", "Sim. O próprio book indica a Planilha CRM e a Planilha Financeira para quem quer anotar tudo em Excel."),
     ],
   },
