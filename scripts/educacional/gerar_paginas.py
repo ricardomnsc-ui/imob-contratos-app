@@ -8,7 +8,10 @@ import html, os, sys, urllib.parse
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-from produtos import PRODUTOS, GARANTIA_7, KIT_LOCACAO  # noqa: E402
+from produtos import PRODUTOS as _IMOB, GARANTIA_7, KIT_LOCACAO  # noqa: E402
+from outras_areas import OUTRAS_AREAS, AREAS  # noqa: E402
+
+PRODUTOS = _IMOB + OUTRAS_AREAS
 
 PUBLIC = os.path.normpath(os.path.join(AQUI, "..", "..", "public"))
 SITE = "https://www.minutei.app.br"
@@ -185,8 +188,9 @@ def faq(p):
 
 def outros(p):
     cards = ""
+    area = p.get("area", "imob")
     for o in PRODUTOS:
-        if o["slug"] == p["slug"]:
+        if o["slug"] == p["slug"] or o.get("area", "imob") != area:
             continue
         c = o["card"]
         cls, rot = SELO[o["status"]]
@@ -196,7 +200,7 @@ def outros(p):
         cards += (f'<a class="mini" href="/educacional/{o["slug"]}/"><div class="mini-img{forma}"><img src="{c["img"]}" width="{w}" height="{h}" alt="" loading="lazy" /></div>'
                   f'<div class="mini-corpo"><span class="selo {cls}">{rot}</span><h3>{E(o["nome"])}</h3><span class="mini-preco">{E(preco)}</span></div></a>')
     return (f'<section class="secao catalogo" aria-labelledby="outros-t"><div class="wrap">'
-            f'<div class="secao-cab"><span class="olho">O acervo</span><h2 id="outros-t">Outros materiais</h2></div>'
+            f'<div class="secao-cab"><span class="olho">{E(AREAS[area])}</span><h2 id="outros-t">Outros materiais</h2></div>'
             f'<div class="minis">{cards}</div><p class="ver-todos"><a class="btn btn-contorno" href="/educacional/#materiais">Ver todos os materiais e links</a></p></div></section>')
 
 
@@ -333,12 +337,46 @@ def tabela_links():
             f'<th>Página de vendas</th><th>Pagamento</th></tr></thead><tbody>\n{linhas}</tbody></table></div>\n')
 
 
+def card_vitrine(p):
+    c = p["card"]
+    forma = " retrato" if c["forma"] == "retrato" else ""
+    w, h = (c.get("w", 800), c.get("h", 800))
+    cls, rot = SELO[p["status"]]
+    tags = "venda" if p["status"] == "venda" else "breve"
+    if p["status"] == "venda":
+        pe = (f'<span class="preco">{p["preco"]}<small>pagamento único</small></span>'
+              f'<a class="btn btn-acao" href="{p["checkout"]}" data-produto="{p["slug"]}" rel="noopener">Comprar</a>')
+    else:
+        pe = (f'<span class="preco">{p["preco"]}<small>em breve</small></span>'
+              f'<a class="btn btn-contorno" href="#lista" data-avise="{E(p["nome"])}">Avise-me</a>')
+    return (f'      <article class="card" data-tags="{tags} outras">\n'
+            f'        <div class="card-img{forma}"><img src="{c["img"]}" alt="Capa: {E(p["nome"])}" width="{w}" height="{h}" loading="lazy" /></div>\n'
+            f'        <div class="card-corpo">\n          <span class="selo {cls}">{rot}</span>\n          <h3>{E(p["nome"])}</h3>\n'
+            f'          <p>{E(p["resumo"])}</p>\n          <a class="link-mais" href="/educacional/{p["slug"]}/">Ver a página do produto</a>\n'
+            f'          <div class="card-pe">{pe}</div>\n        </div>\n      </article>\n')
+
+
+def bloco_outras():
+    grupos = ""
+    for area, rotulo in AREAS.items():
+        ps = [p for p in OUTRAS_AREAS if p["area"] == area]
+        if not ps:
+            continue
+        grupos += f'    <h3 class="area-t">{E(rotulo)}</h3>\n    <div class="grade">\n' + "".join(card_vitrine(p) for p in ps) + '    </div>\n'
+    opcoes = "".join(f"          <option>{E(p['nome'])}</option>\n" for p in OUTRAS_AREAS)
+    return grupos, opcoes
+
+
 def atualiza_vitrine():
     caminho = os.path.join(PUBLIC, "educacional", "index.html")
     s = open(caminho, encoding="utf-8").read()
     a, b = "<!-- LINKS:inicio -->", "<!-- LINKS:fim -->"
     i, j = s.index(a) + len(a), s.index(b)
     s = s[:i] + "\n" + tabela_links() + s[j:]
+    grupos, opcoes = bloco_outras()
+    for (a, b), novo in (((("<!-- OUTRAS:inicio -->", "<!-- OUTRAS:fim -->")), grupos), ((("<!-- OPCOES:inicio -->", "<!-- OPCOES:fim -->")), opcoes)):
+        i, j = s.index(a) + len(a), s.index(b)
+        s = s[:i] + "\n" + novo + "    " + s[j:]
     open(caminho, "w", encoding="utf-8").write(s)
     print("ok tabela de links em /educacional/")
 
