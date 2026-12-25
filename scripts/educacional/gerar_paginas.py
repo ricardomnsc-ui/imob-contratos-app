@@ -12,6 +12,8 @@ from produtos import PRODUTOS as _IMOB, GARANTIA_7, KIT_LOCACAO  # noqa: E402
 from outras_areas import OUTRAS_AREAS, AREAS  # noqa: E402
 
 PRODUTOS = _IMOB + OUTRAS_AREAS
+from ramos import RAMOS, CLINICAS
+RAMO_DA_AREA = {r["area"]: r for r in RAMOS}
 
 PUBLIC = os.path.normpath(os.path.join(AQUI, "..", "..", "public"))
 SITE = "https://www.minutei.app.br"
@@ -205,6 +207,13 @@ def outros(p):
             f'<div class="minis">{cards}</div><p class="ver-todos"><a class="btn btn-contorno" href="/educacional/#materiais">Ver todos os materiais e links</a></p></div></section>')
 
 
+def trilha_ramo(p):
+    r = RAMO_DA_AREA.get(p.get("area", "imob"))
+    if not r or not r["pagina"]:
+        return ""
+    return f'<a href="/{r["slug"]}/">{E(r["nome"])}</a><span aria-hidden="true">/</span>'
+
+
 def pagina(p):
     cls, rot = SELO[p["status"]]
     url = f"{SITE}/educacional/{p['slug']}/"
@@ -263,7 +272,7 @@ def pagina(p):
 <main>
 <section class="hero">
   <div class="wrap">
-    <nav class="trilha" aria-label="Você está em"><a href="/educacional/">Educacional</a><span aria-hidden="true">/</span><span>{E(p['nome'])}</span></nav>
+    <nav class="trilha" aria-label="Você está em"><a href="/educacional/">Educacional</a><span aria-hidden="true">/</span>{trilha_ramo(p)}<span>{E(p['nome'])}</span></nav>
     <div class="hero-grade">
       <div>
         <div class="hero-selos"><span class="selo {cls}">{rot}</span><span class="tipo">{E(p['tipo'])}</span></div>
@@ -344,14 +353,15 @@ def card_vitrine(p):
     forma = " retrato" if c["forma"] == "retrato" else ""
     w, h = (c.get("w", 800), c.get("h", 800))
     cls, rot = SELO[p["status"]]
-    tags = "venda" if p["status"] == "venda" else "breve"
+    tipo = "planilha" if p["nome"].startswith("Planilha") else "book"
+    tags = ("venda" if p["status"] == "venda" else "breve") + f" {tipo} {p.get('area', 'imob')}"
     if p["status"] == "venda":
         pe = (f'<span class="preco">{p["preco"]}<small>pagamento único</small></span>'
               f'<a class="btn btn-acao" href="{p["checkout"]}" data-produto="{p["slug"]}" rel="noopener">Comprar</a>')
     else:
         pe = (f'<span class="preco">{p["preco"]}<small>em breve</small></span>'
               f'<a class="btn btn-contorno" href="#lista" data-avise="{E(p["nome"])}">Avise-me</a>')
-    return (f'      <article class="card" data-tags="{tags} outras">\n'
+    return (f'      <article class="card" data-tags="{tags}">\n'
             f'        <div class="card-img{forma}"><img src="{c["img"]}" alt="Capa: {E(p["nome"])}" width="{w}" height="{h}" loading="lazy" /></div>\n'
             f'        <div class="card-corpo">\n          <span class="selo {cls}">{rot}</span>\n          <h3>{E(p["nome"])}</h3>\n'
             f'          <p>{E(p["resumo"])}</p>\n          <a class="link-mais" href="/educacional/{p["slug"]}/">Ver a página do produto</a>\n'
@@ -359,14 +369,26 @@ def card_vitrine(p):
 
 
 def bloco_outras():
-    grupos = ""
-    for area, rotulo in AREAS.items():
-        ps = [p for p in OUTRAS_AREAS if p["area"] == area]
-        if not ps:
-            continue
-        grupos += f'    <h3 class="area-t">{E(rotulo)}</h3>\n    <div class="grade">\n' + "".join(card_vitrine(p) for p in ps) + '    </div>\n'
+    cards = "".join(card_vitrine(p) for p in OUTRAS_AREAS)
     opcoes = "".join(f"          <option>{E(p['nome'])}</option>\n" for p in OUTRAS_AREAS)
-    return grupos, opcoes
+    return cards, opcoes
+
+
+def bloco_ramos():
+    cards = ""
+    for r in RAMOS:
+        ps = [p for p in PRODUTOS if p.get("area", "imob") == r["area"]]
+        n_pl = sum(1 for p in ps if p["nome"].startswith("Planilha"))
+        n_kit = sum(1 for p in ps if p["nome"].startswith("Kit")) + (1 if r["area"] == "imob" else 0)  # + Kit Carteira de Locação
+        n_bk = len(ps) - n_pl - (n_kit - (1 if r["area"] == "imob" else 0))
+        pl = lambda n, s, p: f"{n} {s if n == 1 else p}"
+        conta = " · ".join(x for x in (pl(n_pl, "planilha", "planilhas") if n_pl else "", pl(n_bk, "book", "books") if n_bk else "",
+                                        pl(n_kit, "kit", "kits") if n_kit else "") if x)
+        href = f"/{r['slug']}/" if r["pagina"] else f"/educacional/?ramo={r['area']}#materiais"
+        cards += (f'      <a class="ramo" href="{href}" style="--r:{r["cor"]}"><img src="{r["icone"]}" alt="" width="44" height="44" />'
+                  f'<span class="ramo-t">{E(r["titulo"])}</span><q>{E(r["frase"])}</q><span class="ramo-n">{E(conta)}</span>'
+                  f'<span class="ramo-ir">{"Ver a página do ramo" if r["pagina"] else "Ver os materiais"}</span></a>\n')
+    return cards
 
 
 def atualiza_vitrine():
@@ -376,7 +398,8 @@ def atualiza_vitrine():
     i, j = s.index(a) + len(a), s.index(b)
     s = s[:i] + "\n" + tabela_links() + s[j:]
     grupos, opcoes = bloco_outras()
-    for (a, b), novo in (((("<!-- OUTRAS:inicio -->", "<!-- OUTRAS:fim -->")), grupos), ((("<!-- OPCOES:inicio -->", "<!-- OPCOES:fim -->")), opcoes)):
+    for (a, b), novo in (((("<!-- OUTRAS:inicio -->", "<!-- OUTRAS:fim -->")), grupos), ((("<!-- OPCOES:inicio -->", "<!-- OPCOES:fim -->")), opcoes),
+                         ((("<!-- RAMOS:inicio -->", "<!-- RAMOS:fim -->")), bloco_ramos())):
         i, j = s.index(a) + len(a), s.index(b)
         s = s[:i] + "\n" + novo + "    " + s[j:]
     open(caminho, "w", encoding="utf-8").write(s)
@@ -391,6 +414,14 @@ def main():
             f.write(pagina(p))
         print("ok", f"/educacional/{p['slug']}/")
     atualiza_vitrine()
+    from gerar_ramo import pagina_ramo
+    for r in RAMOS:
+        if r["pagina"]:
+            d = os.path.join(PUBLIC, r["slug"])
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+                f.write(pagina_ramo(r))
+            print("ok", f"/{r['slug']}/")
 
 
 if __name__ == "__main__":

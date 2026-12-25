@@ -12,12 +12,12 @@
 </script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Minutei Educacional — planilhas, books e contratos-base para corretores</title>
-<meta name="description" content="Planilhas para Excel, books e contratos-base para corretores e imobiliárias pequenas. Pagamento único, arquivos para baixar e 7 dias de garantia na Hotmart." />
+<title>Minutei Educacional — planilhas e books para imobiliárias, clínicas, autônomos, lojas de carros e comércio</title>
+<meta name="description" content="Planilhas para Excel, books e contratos-base para imobiliárias, clínicas, autônomos, lojas de carros e comércio. Pagamento único, arquivos para baixar e 7 dias de garantia na Hotmart." />
 <link rel="canonical" href="https://www.minutei.app.br/educacional/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Minutei Educacional — o que o corretor precisa ter pronto" />
-<meta property="og:description" content="Planilhas, books e contratos-base para corretores e imobiliárias pequenas. Pagamento único e 7 dias de garantia." />
+<meta property="og:title" content="Minutei Educacional — o que o seu negócio precisa ter pronto" />
+<meta property="og:description" content="Planilhas, books e contratos-base para imobiliárias, clínicas, autônomos, lojas de carros e comércio. Pagamento único e 7 dias de garantia." />
 <meta property="og:url" content="https://www.minutei.app.br/educacional/" />
 <meta property="og:image" content="https://www.minutei.app.br/img/educacional/planilha-crm.webp" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -290,6 +290,22 @@
   footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   footer a { color: #C8D3E1; text-decoration: none; }
   footer a:hover { color: #fff; }
+  /* ---------- Ramos ---------- */
+  .ramos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .ramo { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--r); border-radius: 14px; padding: 18px; color: var(--ink); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+  .ramo:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(10,22,40,.10); }
+  .ramo img { width: 44px; height: 44px; border-radius: 10px; }
+  .ramo-t { font-weight: 800; font-size: 17px; }
+  .ramo q { color: var(--ink-2); font-size: 15px; line-height: 1.4; quotes: "“" "”"; flex: 1; }
+  .ramo-n { font-size: 13px; color: var(--muted); }
+  .ramo-ir { font-weight: 700; font-size: 14px; color: var(--r); }
+  .filtros-tipo { margin-top: -6px; }
+  .filtros-tipo .filtro { font-size: 13px; padding: 6px 12px; }
+  @media (max-width: 1000px) { .ramos { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .ramos { grid-template-columns: 1fr; } }
+  .guia-gratis { margin-top: 18px; font-size: 15px; color: rgba(255,255,255,.82); }
+  .guia-gratis strong { color: #fff; }
+  .guia-gratis a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -300,6 +316,7 @@
   <div class="wrap">
     <a class="marca" href="/educacional/" aria-label="Minutei Educacional, início"><img src="/brand/minutei-icon-192.png" alt="" width="30" height="30" /><span>Minutei <b>Educacional</b></span></a>
     <nav aria-label="Seções">
+      <a class="so-largo" href="#ramos">Ramos</a>
       <a class="so-largo" href="#materiais">Materiais</a>
       <a class="so-largo" href="#links">Todos os links</a>
       <a class="so-largo" href="#duvidas">Dúvidas</a>
@@ -314,48 +331,50 @@
   <div class="wrap hero-grade">
     <div>
       <span class="olho">Minutei Educacional</span>
-      <h1>O que o corretor precisa ter pronto, <em>sem montar do zero</em>.</h1>
-      <p class="lead">Planilhas, books e contratos-base para corretores e imobiliárias pequenas. Feitos por quem constrói o sistema que organiza leads, comissões e contratos imobiliários.</p>
+      <h1>O que o seu negócio precisa ter pronto, <em>sem montar do zero</em>.</h1>
+      <p class="lead">Planilhas, books e contratos-base para imobiliárias, clínicas, autônomos, lojas de carros e comércio. Contas que dá para repetir, linguagem simples e o que levar ao contador ou ao advogado.</p>
       <div class="hero-acoes">
-        <a class="btn btn-acao btn-lg" href="#materiais">Ver os materiais</a>
-        <a class="btn btn-claro btn-lg" href="#lista">Avise-me dos lançamentos</a>
+        <a class="btn btn-acao btn-lg" href="#ramos">Escolher o meu ramo</a>
+        <a class="btn btn-claro btn-lg" href="#materiais">Ver todos os materiais</a>
       </div>
       <ul class="garantias">
         <li>Pagamento único</li>
         <li>Arquivos para baixar</li>
         <li>7 dias de garantia na Hotmart</li>
       </ul>
+      <p class="guia-gratis"><strong>Grátis:</strong> <a href="/guia-reforma/" data-evento="guia_gratis">guia da reforma tributária para corretores (8 páginas)</a></p>
     </div>
     <div class="vitrine" aria-hidden="true">
-      <img class="v1" src="/img/educacional/planilha-financeira.webp" alt="" width="800" height="800" />
+      <img class="v1" src="/img/educacional/p/consultorio/quadrada.webp" alt="" width="800" height="800" />
       <img class="v2" src="/img/educacional/planilha-crm.webp" alt="" width="800" height="800" fetchpriority="high" />
-      <img class="v3" src="/img/educacional/planilha-locacao.webp" alt="" width="800" height="800" />
+      <img class="v3" src="/img/educacional/p/planilha-carro-a-carro/quadrada.webp" alt="" width="800" height="800" />
     </div>
   </div>
 </section>
 
 <div class="faixa">
   <div class="wrap">
-    <div><strong>3 planilhas</strong><span>CRM, financeiro e locação</span></div>
-    <div><strong>4 books</strong><span>reforma, atendimento, locação e rotina</span></div>
+    <div><strong>5 ramos</strong><span>imobiliário, clínicas, autônomos, carros e comércio</span></div>
+    <div><strong>7 planilhas</strong><span>para Excel, com manual</span></div>
+    <div><strong>8 books</strong><span>em PDF, com fichas para imprimir</span></div>
     <div><strong>2 kits</strong><span>contratos e carteira de locação</span></div>
-    <div><strong>1 acervo</strong><span>que cresce a cada lançamento</span></div>
   </div>
 </div>
 
-<section class="secao" aria-labelledby="dores-t">
+<section class="secao" id="ramos" aria-labelledby="ramos-t">
   <div class="wrap">
     <div class="secao-cab">
-      <span class="olho">Comece pelo que mais pesa hoje</span>
-      <h2 id="dores-t">Qual destas frases é a sua?</h2>
+      <span class="olho">Comece pelo seu ramo</span>
+      <h2 id="ramos-t">Qual é o seu negócio?</h2>
     </div>
-    <div class="dores">
-      <a class="dor" href="/educacional/planilha-crm/"><q>Esqueci de retornar um cliente e ele comprou com outro.</q><span>Planilha CRM do Corretor</span></a>
-      <a class="dor" href="/educacional/planilha-financeira/"><q>A comissão entrou e no fim do mês não sei para onde foi.</q><span>Planilha Financeira do Corretor</span></a>
-      <a class="dor" href="/educacional/planilha-locacao/"><q>Só descubro o reajuste quando o proprietário me cobra.</q><span>Planilha Carteira de Locação</span></a>
-      <a class="dor" href="/educacional/kit-contrato-sem-surpresa/"><q>Uso o contrato do último negócio e só troco os nomes.</q><span>Kit Contrato sem Surpresa</span></a>
-      <a class="dor" href="/educacional/reforma-tributaria/"><q>Ainda não entendi o que muda na comissão em 2027.</q><span>Book da reforma tributária</span></a>
-      <a class="dor" href="/educacional/do-primeiro-contato-as-chaves/"><q>Cada cliente pede um jeito de atender, e eu atendo todos igual.</q><span>Book Do primeiro contato às chaves</span></a>
+    <div class="ramos">
+<!-- RAMOS:inicio -->
+      <a class="ramo" href="/educacional/?ramo=imob#materiais" style="--r:#3B9CFF"><img src="/brand/ramos/minutei-imobiliarias-icone.svg" alt="" width="44" height="44" /><span class="ramo-t">Corretores e imobiliárias</span><q>Esqueci de retornar um cliente e ele comprou com outro.</q><span class="ramo-n">3 planilhas · 4 books · 2 kits</span><span class="ramo-ir">Ver os materiais</span></a>
+      <a class="ramo" href="/clinicas/" style="--r:#B4306A"><img src="/brand/ramos/minutei-clinicas-icone.svg" alt="" width="44" height="44" /><span class="ramo-t">Clínicas e consultórios</span><q>Não sei quanto sobra de cada atendimento depois da taxa e do imposto.</q><span class="ramo-n">1 planilha · 1 book</span><span class="ramo-ir">Ver a página do ramo</span></a>
+      <a class="ramo" href="/educacional/?ramo=autonomos#materiais" style="--r:#0F8F84"><img src="/brand/ramos/minutei-autonomos-icone.svg" alt="" width="44" height="44" /><span class="ramo-t">Autônomos e prestadores</span><q>Cobro pelo que o mercado cobra e não sei quanto guardar para o imposto.</q><span class="ramo-n">1 planilha · 1 book</span><span class="ramo-ir">Ver os materiais</span></a>
+      <a class="ramo" href="/educacional/?ramo=carros#materiais" style="--r:#7A5C00"><img src="/brand/ramos/minutei-veiculos-icone.svg" alt="" width="44" height="44" /><span class="ramo-t">Lojas de carros</span><q>Vendi o carro e não sei quanto ele deixou depois dos impostos.</q><span class="ramo-n">1 planilha · 1 book</span><span class="ramo-ir">Ver os materiais</span></a>
+      <a class="ramo" href="/educacional/?ramo=comercio#materiais" style="--r:#4E7A1E"><img src="/brand/ramos/minutei-comercio-icone.svg" alt="" width="44" height="44" /><span class="ramo-t">Lojas, restaurantes e salões</span><q>Não sei montar a escala com duas folgas sem fechar a loja.</q><span class="ramo-n">1 planilha · 1 book</span><span class="ramo-ir">Ver os materiais</span></a>
+    <!-- RAMOS:fim -->
     </div>
   </div>
 </section>
@@ -368,16 +387,23 @@
       <p class="lead">Os que estão à venda abrem o pagamento na Hotmart. Os que estão em preparo ou em revisão têm o botão “Avise-me”.</p>
     </div>
 
-    <div class="filtros" role="group" aria-label="Filtrar materiais">
-      <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
-      <button class="filtro" type="button" data-filtro="venda" aria-pressed="false">À venda</button>
-      <button class="filtro" type="button" data-filtro="planilha" aria-pressed="false">Planilhas</button>
-      <button class="filtro" type="button" data-filtro="book" aria-pressed="false">Books e kits</button>
-      <button class="filtro" type="button" data-filtro="breve" aria-pressed="false">Em breve</button>
+    <div class="filtros" role="group" aria-label="Filtrar por ramo">
+      <button class="filtro" type="button" data-ramo="todos" aria-pressed="true">Todos os ramos</button>
+      <button class="filtro" type="button" data-ramo="imob" aria-pressed="false">Imobiliário</button>
+      <button class="filtro" type="button" data-ramo="saude" aria-pressed="false">Clínicas</button>
+      <button class="filtro" type="button" data-ramo="autonomos" aria-pressed="false">Autônomos</button>
+      <button class="filtro" type="button" data-ramo="carros" aria-pressed="false">Lojas de carros</button>
+      <button class="filtro" type="button" data-ramo="comercio" aria-pressed="false">Comércio</button>
+    </div>
+    <div class="filtros filtros-tipo" role="group" aria-label="Filtrar por tipo">
+      <button class="filtro" type="button" data-tipo="todos" aria-pressed="true">Tudo</button>
+      <button class="filtro" type="button" data-tipo="planilha" aria-pressed="false">Planilhas</button>
+      <button class="filtro" type="button" data-tipo="book" aria-pressed="false">Books e kits</button>
+      <button class="filtro" type="button" data-tipo="venda" aria-pressed="false">Só à venda</button>
     </div>
 
     <div class="grade" id="grade">
-      <article class="card" data-tags="venda planilha">
+      <article class="card" data-tags="venda planilha imob">
         <div class="card-img"><img src="/img/educacional/planilha-crm.webp" alt="Capa da Planilha CRM do Corretor" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -388,7 +414,7 @@
         </div>
       </article>
 
-      <article class="card" data-tags="venda planilha">
+      <article class="card" data-tags="venda planilha imob">
         <div class="card-img"><img src="/img/educacional/planilha-locacao.webp" alt="Capa da Planilha Carteira de Locação" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -400,7 +426,7 @@
       </article>
 
 
-      <article class="card" data-tags="venda planilha">
+      <article class="card" data-tags="venda planilha imob">
         <div class="card-img"><img src="/img/educacional/planilha-financeira.webp" alt="Capa da Planilha Financeira do Corretor" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -411,7 +437,7 @@
         </div>
       </article>
 
-      <article class="card" data-tags="venda book">
+      <article class="card" data-tags="venda book imob">
         <div class="card-img retrato"><img src="/img/educacional/book-reforma-capa.webp" alt="Capa do book A reforma tributária na sua imobiliária" width="467" height="662" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -422,7 +448,7 @@
         </div>
       </article>
 
-      <article class="card" data-tags="venda book">
+      <article class="card" data-tags="venda book imob">
         <div class="card-img"><img src="/img/educacional/p/funil/quadrada.webp" alt="Capa do book Do primeiro contato às chaves" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -433,7 +459,7 @@
         </div>
       </article>
 
-      <article class="card" data-tags="venda book">
+      <article class="card" data-tags="venda book imob">
         <div class="card-img retrato"><img src="/img/educacional/p/rotina/capa.webp" alt="Capa do book A rotina que fecha mais negócios" width="724" height="1025" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -444,7 +470,7 @@
         </div>
       </article>
 
-      <article class="card" data-tags="venda book">
+      <article class="card" data-tags="venda book imob">
         <div class="card-img"><img src="/img/educacional/kit-contrato.webp" alt="Capa do Kit Contrato sem Surpresa" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -455,7 +481,7 @@
         </div>
       </article>
 
-      <article class="card" data-tags="book breve">
+      <article class="card" data-tags="book breve imob">
         <div class="card-img"><img src="/img/educacional/p/locacao-sem-dor/quadrada.webp" alt="Capa do book Locação sem dor de cabeça" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-preparo">Em preparo</span>
@@ -466,7 +492,7 @@
         </div>
       </article>
 
-      <article class="card" data-tags="book breve">
+      <article class="card" data-tags="book breve imob">
         <div class="card-img texto"><b>Kit Carteira de Locação</b><i>Planilha, roteiro e checklists</i></div>
         <div class="card-corpo">
           <span class="selo selo-preparo">Em preparo</span>
@@ -475,21 +501,8 @@
           <div class="card-pe"><span class="preco" style="font-size:17px">Em breve</span><a class="btn btn-contorno" href="#lista" data-avise="Kit Carteira de Locação">Avise-me</a></div>
         </div>
       </article>
-    </div>
-  </div>
-</section>
-
-<section class="secao" id="outras-areas" aria-labelledby="outras-t">
-  <div class="wrap">
-    <div class="secao-cab">
-      <span class="olho">Também para outras áreas</span>
-      <h2 id="outras-t">Para clínicas, autônomos, lojas de carros e comércio</h2>
-      <p class="lead">O mesmo jeito de fazer: contas que dá para repetir, linguagem simples e o que levar ao contador ou ao advogado. Pagamento único na Hotmart, com 7 dias de garantia.</p>
-    </div>
-    <!-- OUTRAS:inicio -->
-    <h3 class="area-t">Clínicas e consultórios</h3>
-    <div class="grade">
-      <article class="card" data-tags="venda outras">
+<!-- OUTRAS:inicio -->
+      <article class="card" data-tags="venda book saude">
         <div class="card-img"><img src="/img/educacional/p/consultorio/quadrada.webp" alt="Capa: O consultório em 2027" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -499,7 +512,7 @@
           <div class="card-pe"><span class="preco">R$ 37<small>pagamento único</small></span><a class="btn btn-acao" href="https://pay.hotmart.com/D109176026R?checkoutMode=10" data-produto="o-consultorio-em-2027" rel="noopener">Comprar</a></div>
         </div>
       </article>
-      <article class="card" data-tags="venda outras">
+      <article class="card" data-tags="venda planilha saude">
         <div class="card-img"><img src="/img/educacional/p/planilha-procedimentos/quadrada.webp" alt="Capa: Planilha de Preço por Procedimento" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -509,10 +522,7 @@
           <div class="card-pe"><span class="preco">R$ 27<small>pagamento único</small></span><a class="btn btn-acao" href="https://pay.hotmart.com/Y109176043A?checkoutMode=10" data-produto="planilha-preco-por-procedimento" rel="noopener">Comprar</a></div>
         </div>
       </article>
-    </div>
-    <h3 class="area-t">Autônomos e prestadores</h3>
-    <div class="grade">
-      <article class="card" data-tags="venda outras">
+      <article class="card" data-tags="venda book autonomos">
         <div class="card-img"><img src="/img/educacional/p/autonomos/quadrada.webp" alt="Capa: Por conta própria em 2027" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -522,7 +532,7 @@
           <div class="card-pe"><span class="preco">R$ 27<small>pagamento único</small></span><a class="btn btn-acao" href="https://pay.hotmart.com/O109176057J?checkoutMode=10" data-produto="por-conta-propria-em-2027" rel="noopener">Comprar</a></div>
         </div>
       </article>
-      <article class="card" data-tags="venda outras">
+      <article class="card" data-tags="venda planilha autonomos">
         <div class="card-img"><img src="/img/educacional/p/planilha-autonomo/quadrada.webp" alt="Capa: Planilha Preço e Caixa do Autônomo" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -532,10 +542,7 @@
           <div class="card-pe"><span class="preco">R$ 27<small>pagamento único</small></span><a class="btn btn-acao" href="https://pay.hotmart.com/C109176072O?checkoutMode=10" data-produto="planilha-preco-e-caixa-do-autonomo" rel="noopener">Comprar</a></div>
         </div>
       </article>
-    </div>
-    <h3 class="area-t">Lojas de carros</h3>
-    <div class="grade">
-      <article class="card" data-tags="venda outras">
+      <article class="card" data-tags="venda book carros">
         <div class="card-img"><img src="/img/educacional/p/loja-carros/quadrada.webp" alt="Capa: Loja de carros em 2027" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -545,7 +552,7 @@
           <div class="card-pe"><span class="preco">R$ 37<small>pagamento único</small></span><a class="btn btn-acao" href="https://pay.hotmart.com/N109176084A?checkoutMode=10" data-produto="loja-de-carros-em-2027" rel="noopener">Comprar</a></div>
         </div>
       </article>
-      <article class="card" data-tags="venda outras">
+      <article class="card" data-tags="venda planilha carros">
         <div class="card-img"><img src="/img/educacional/p/planilha-carro-a-carro/quadrada.webp" alt="Capa: Planilha Carro a Carro" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -555,10 +562,7 @@
           <div class="card-pe"><span class="preco">R$ 27<small>pagamento único</small></span><a class="btn btn-acao" href="https://pay.hotmart.com/R109176093H?checkoutMode=10" data-produto="planilha-carro-a-carro" rel="noopener">Comprar</a></div>
         </div>
       </article>
-    </div>
-    <h3 class="area-t">Lojas, restaurantes e salões</h3>
-    <div class="grade">
-      <article class="card" data-tags="venda outras">
+      <article class="card" data-tags="venda book comercio">
         <div class="card-img"><img src="/img/educacional/p/escala-5x2/quadrada.webp" alt="Capa: Escala 5x2 na prática" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -568,7 +572,7 @@
           <div class="card-pe"><span class="preco">R$ 37<small>pagamento único</small></span><a class="btn btn-acao" href="https://pay.hotmart.com/G109176105L?checkoutMode=10" data-produto="escala-5x2-na-pratica" rel="noopener">Comprar</a></div>
         </div>
       </article>
-      <article class="card" data-tags="venda outras">
+      <article class="card" data-tags="venda planilha comercio">
         <div class="card-img"><img src="/img/educacional/p/planilha-escala-5x2/quadrada.webp" alt="Capa: Planilha Escala 5x2" width="800" height="800" loading="lazy" /></div>
         <div class="card-corpo">
           <span class="selo selo-venda">À venda</span>
@@ -578,13 +582,14 @@
           <div class="card-pe"><span class="preco">R$ 27<small>pagamento único</small></span><a class="btn btn-acao" href="https://pay.hotmart.com/K109176136R?checkoutMode=10" data-produto="planilha-escala-5x2" rel="noopener">Comprar</a></div>
         </div>
       </article>
-    </div>
     <!-- OUTRAS:fim -->
+    </div>
   </div>
 </section>
 
-<section class="secao" aria-label="Detalhes dos materiais">
+<section class="secao" aria-labelledby="detalhes-t">
   <div class="wrap">
+    <div class="secao-cab"><span class="olho">Corretores e imobiliárias</span><h2 id="detalhes-t">Os materiais do imobiliário em detalhe</h2></div>
 
     <article class="produto" id="crm">
       <div class="produto-img"><img src="/img/educacional/planilha-crm.webp" alt="Planilha CRM do Corretor com a lista de clientes do dia" width="800" height="800" loading="lazy" /></div>
@@ -776,7 +781,7 @@
 <section class="secao catalogo" aria-labelledby="sistema-t">
   <div class="wrap">
     <div class="secao-cab">
-      <span class="olho">Quando a planilha ficar pequena</span>
+      <span class="olho">Para corretores e imobiliárias</span>
       <h2 id="sistema-t">O sistema faz isso por você</h2>
       <p class="lead">Os materiais ensinam o caminho. O Minutei faz o trabalho repetitivo, com a equipe toda no mesmo lugar.</p>
     </div>
@@ -817,10 +822,10 @@
   <div class="wrap">
     <div>
       <h2 id="final-t">Comece pelo que mais pesa na sua rotina.</h2>
-      <p class="lead">Retorno de cliente, dinheiro da comissão ou carteira de aluguéis. Cada material resolve um pedaço, e o acervo cresce a cada lançamento.</p>
+      <p class="lead">Preço, imposto, escala ou carteira de clientes. Cada material resolve um pedaço, e o acervo cresce a cada lançamento.</p>
     </div>
     <div class="final-acoes">
-      <a class="btn btn-acao btn-lg" href="#materiais">Ver os materiais</a>
+      <a class="btn btn-acao btn-lg" href="#ramos">Escolher o meu ramo</a>
       <a class="btn btn-contorno btn-lg" href="#lista">Avise-me dos lançamentos</a>
       <small>Pagamento único. 7 dias de garantia na Hotmart.</small>
     </div>
@@ -844,19 +849,23 @@
 </footer>
 
 <script>
-  // ---------- Filtros do catálogo ----------
+  // ---------- Filtros do catálogo: ramo e tipo ----------
   (function () {
-    var botoes = document.querySelectorAll('.filtro');
+    var estado = { ramo: 'todos', tipo: 'todos' };
     var cards = document.querySelectorAll('#grade .card');
-    botoes.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var f = b.dataset.filtro;
-        botoes.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        cards.forEach(function (c) {
-          c.hidden = !(f === 'todos' || (' ' + c.dataset.tags + ' ').indexOf(' ' + f + ' ') >= 0);
-        });
+    function aplicar() {
+      document.querySelectorAll('[data-ramo]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.ramo === estado.ramo ? 'true' : 'false'); });
+      document.querySelectorAll('[data-tipo]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.tipo === estado.tipo ? 'true' : 'false'); });
+      cards.forEach(function (c) {
+        var t = ' ' + c.dataset.tags + ' ';
+        c.hidden = !((estado.ramo === 'todos' || t.indexOf(' ' + estado.ramo + ' ') >= 0) &&
+                     (estado.tipo === 'todos' || t.indexOf(' ' + estado.tipo + ' ') >= 0));
       });
-    });
+    }
+    document.querySelectorAll('[data-ramo]').forEach(function (b) { b.addEventListener('click', function () { estado.ramo = b.dataset.ramo; aplicar(); }); });
+    document.querySelectorAll('[data-tipo]').forEach(function (b) { b.addEventListener('click', function () { estado.tipo = b.dataset.tipo; aplicar(); }); });
+    var r = new URLSearchParams(location.search).get('ramo');
+    if (r && document.querySelector('[data-ramo="' + r + '"]')) { estado.ramo = r; aplicar(); }
   })();
 
   // ---------- Cliques que vão para a Hotmart ----------
