@@ -155,7 +155,8 @@ def oferta(p):
                  f'<p class="nota"><b>{E(GARANTIA_7)}</b></p>'
                  f'<div class="links"><span>Links deste material</span>'
                  f'<a href="{p["checkout"]}" data-produto="{p["slug"]}" rel="noopener">Pagamento: {E(p["checkout"].replace("https://", ""))}</a>'
-                 f'<a href="{p["hotmart"]}" rel="noopener">Página do produto na Hotmart</a></div>')
+                 + (f'<a href="{p["hotmart"]}" rel="noopener">Página do produto na Hotmart</a>' if p.get("hotmart") else "")
+                 + '</div>')
         h = f"Leve a {p['curto']}" if p["nome"].startswith("Planilha") else f"Leve o {p['curto']}"
     elif p["status"] == "lancamento":
         caixa = (f'<span class="rotulo">Preço</span><strong class="valor">{p["preco"]}</strong>'
@@ -322,7 +323,8 @@ def tabela_links():
         preco = p.get("preco", "") if p["status"] != "preparo" else "—"
         if p["status"] == "venda":
             pag = (f'<span class="tl-pag"><a href="{p["checkout"]}" data-produto="{p["slug"]}" rel="noopener">Comprar na Hotmart</a>'
-                   f'<a href="{p["hotmart"]}" rel="noopener">Página na Hotmart</a></span>')
+                   + (f'<a href="{p["hotmart"]}" rel="noopener">Página na Hotmart</a>' if p.get("hotmart") else "")
+                   + '</span>')
         elif p["status"] == "lancamento":
             pag = '<span class="sem">Abre em breve</span>'
         else:
