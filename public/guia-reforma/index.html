@@ -38,7 +38,7 @@
 <label class="ok"><input type="checkbox" name="ACEITA_EMAIL" value="1" /><span>Quero receber por e-mail conteúdos e ofertas do Minutei. Posso sair quando quiser.</span></label>
 <label class="ok"><input type="checkbox" name="ACEITA_WHATS" id="ACEITA_WHATS" value="1" /><span>Também aceito receber mensagens do Minutei no WhatsApp.</span></label>
 <input type="hidden" name="ORIGEM" id="ORIGEM" value="direto" /><input type="hidden" name="locale" value="pt" /><input type="hidden" name="html_type" value="simple" />
-<div class="iscapote" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off" value="" /></div>
+<div class="iscapote" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off" readonly value="" /></div>
 <button class="btn btn-acao btn-lg" type="submit">Receber o guia grátis</button>
 <p class="erro" id="geral" role="alert" hidden>O cadastro não foi concluído. Tente de novo ou escreva para <a href="mailto:contato@minutei.app.br">contato@minutei.app.br</a>.</p>
 <p class="cap-mini">Usamos seus dados para enviar o guia e, se você autorizar, os conteúdos do Minutei. Veja o <a href="/privacidade/">aviso de privacidade</a>.</p>
@@ -69,6 +69,7 @@
     if (erro('FONE', t)) ruins.push('FONE');
     if (ruins.length) { ev.preventDefault(); document.getElementById(ruins[0]).focus(); return; }
     if (n) f.FONE.value = '55' + n;
+    var armadilha = f.email_address_check; if (armadilha && armadilha.value.trim().toLowerCase() === f.EMAIL.value.trim().toLowerCase()) armadilha.value = '';
     if (!f.getAttribute('action')) {
       ev.preventDefault();
       if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { location.href = '/guia-reforma/obrigado/'; return; }
