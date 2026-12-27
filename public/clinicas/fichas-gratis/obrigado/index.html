@@ -40,6 +40,7 @@
 <script>
 try { if (sessionStorage.getItem('fichas-cadastro')) { sessionStorage.removeItem('fichas-cadastro'); gtag('event', 'generate_lead', { item_name: 'fichas-clinica', origem: 'fichas-clinica' }); if (window.fbq) fbq('track', 'Lead', { content_name: 'fichas-clinica' }); } } catch (e) {}
 document.getElementById('baixar').addEventListener('click', function () { try { gtag('event', 'baixou_guia', { item_name: 'fichas-clinica' }); } catch (e) {} });
+document.querySelectorAll('[data-produto]').forEach(function (a) { a.addEventListener('click', function () { try { fbq('track', 'InitiateCheckout', { content_ids: [a.dataset.produto], content_name: a.dataset.produto }); } catch (e) {} try { gtag('event', 'begin_checkout', { item_name: a.dataset.produto, origem: 'fichas-clinica-obrigado' }); } catch (e) {} }); });
 </script>
 </body>
 </html>

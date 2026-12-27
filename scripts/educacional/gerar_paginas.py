@@ -13,6 +13,9 @@ from outras_areas import OUTRAS_AREAS, AREAS  # noqa: E402
 
 PRODUTOS = _IMOB + OUTRAS_AREAS
 from ramos import RAMOS, CLINICAS
+
+# Link do Instagram no rodapé: só nas páginas do imobiliário (o @minuteiapp fala com corretor).
+IG_RODAPE = '      <a href="https://www.instagram.com/minuteiapp/" rel="noopener">Instagram @minuteiapp</a>\n'
 RAMO_DA_AREA = {r["area"]: r for r in RAMOS}
 
 PUBLIC = os.path.normpath(os.path.join(AQUI, "..", "..", "public"))
@@ -308,7 +311,7 @@ def pagina(p):
       <a href="/contratos/">Minutei Contratos</a>
       <a href="/educacional/">Educacional</a>
       <a href="/blog/">Blog</a>
-      <a href="mailto:contato@minutei.app.br">contato@minutei.app.br</a>
+{"" if p.get("area") else IG_RODAPE}      <a href="mailto:contato@minutei.app.br">contato@minutei.app.br</a>
     </nav>
     <p>© 2026 Minutei</p>
   </div>
@@ -317,6 +320,7 @@ def pagina(p):
 <script>
   document.querySelectorAll('[data-produto]').forEach(function (a) {{
     a.addEventListener('click', function () {{
+      try {{ fbq('track', 'InitiateCheckout', {{ content_ids: [a.dataset.produto], content_name: a.dataset.produto }}); }} catch (e) {{}}
       try {{ gtag('event', 'begin_checkout', {{ item_name: a.dataset.produto, origem: 'pagina-produto' }}); }} catch (e) {{}}
     }});
   }});

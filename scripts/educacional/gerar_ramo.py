@@ -210,6 +210,7 @@ def pagina_ramo(r):
 <script>
   document.querySelectorAll('[data-produto]').forEach(function (a) {{
     a.addEventListener('click', function () {{
+      try {{ fbq('track', 'InitiateCheckout', {{ content_ids: [a.dataset.produto], content_name: a.dataset.produto }}); }} catch (e) {{}}
       try {{ gtag('event', 'begin_checkout', {{ item_name: a.dataset.produto, origem: 'ramo-{r['slug']}' }}); }} catch (e) {{}}
     }});
   }});
