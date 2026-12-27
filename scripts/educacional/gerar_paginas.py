@@ -8,6 +8,8 @@ import html, os, sys, urllib.parse
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
+sys.path.insert(1, os.path.dirname(AQUI))
+from menu import barra  # noqa: E402
 from produtos import PRODUTOS as _IMOB, GARANTIA_7, KIT_LOCACAO  # noqa: E402
 from outras_areas import OUTRAS_AREAS, AREAS  # noqa: E402
 
@@ -265,7 +267,7 @@ def pagina(p):
 </head>
 <body>
 
-<div class="produtos"><div class="wrap"><span>Minutei</span><a href="/">CRM</a><a href="/contratos/">Contratos</a><a href="/educacional/" aria-current="page">Educacional</a></div></div>
+{barra("/educacional/")}
 
 <header class="topo">
   <div class="wrap">

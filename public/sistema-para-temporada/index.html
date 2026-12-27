@@ -383,7 +383,7 @@
 </head>
 <body>
 
-<div class="produtos"><div class="wrap"><span>Minutei</span><a href="/">CRM</a><a href="/contratos/">Contratos</a><a href="/sistema-para-sindicos/">Síndicos</a><a href="/sistema-para-clinicas/">Clínicas</a><a href="/sistema-para-arquitetos/">Arquitetos</a><a href="/sistema-para-veiculos/">Veículos</a><a href="/sistema-para-temporada/" aria-current="page">Temporada</a><a href="/educacional/">Educacional</a></div></div>
+<div class="produtos"><div class="wrap"><span>Minutei</span><a href="/">CRM</a><a href="/contratos/">Contratos</a><a href="/sistema-para-sindicos/">Síndicos</a><a href="/sistema-para-clinicas/">Clínicas</a><a href="/sistema-para-arquitetos/">Arquitetos</a><a href="/sistema-para-veiculos/">Veículos</a><a href="/sistema-para-temporada/" aria-current="page">Temporada</a><a href="/educacional/">Educacional</a></div></div><script>(function(){var b=document.querySelector('.produtos .wrap'),a=b.querySelector('[aria-current]');if(a)b.scrollLeft=a.offsetLeft-b.offsetLeft-90})()</script>
 
 <header class="topo">
   <div class="wrap">
@@ -537,7 +537,6 @@
 </footer>
 
 <script>
-  (function (b) { b.scrollLeft = b.querySelector('[aria-current]').offsetLeft - b.offsetLeft - 90; })(document.querySelector('.produtos .wrap'));
   document.querySelectorAll('[data-evento]').forEach(function (a) {
     a.addEventListener('click', function () { try { gtag('event', 'quero_ver', { posicao: a.dataset.evento, origem: 'sistema-temporada' }); } catch (e) {} });
   });

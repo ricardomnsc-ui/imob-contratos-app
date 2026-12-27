@@ -1,16 +1,16 @@
 # Gera public/sistema-para-<nicho>/index.html a partir de nichos.py.
 # O visual vem do <style> da home (public/index.html): mudou lá, rode de novo aqui.
 #   python3 scripts/sistemas/gerar.py
-import re, pathlib, html
+import re, pathlib, html, sys
 from PIL import Image
 from nichos import N, MOSTRAR_PRECO
+sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent))
+from menu import barra, ITENS  # noqa: E402
 R = pathlib.Path(__file__).resolve().parents[2] / 'public'
 HOME = (R / 'index.html').read_text(encoding='utf-8')
 ESTILO = re.search(r'<style>(.*?)</style>', HOME, re.S).group(1)
 MEDIDA = re.search(r'(<!-- Google tag.*?)<meta charset', HOME, re.S)
 MEDIDA = MEDIDA.group(1) if MEDIDA else re.search(r'(<script async src="https://www\.googletagmanager.*?)<meta charset', HOME, re.S).group(1)
-BARRA = [('/', 'CRM'), ('/contratos/', 'Contratos')] + [(f'/sistema-para-{n["slug"]}/', n['nome']) for n in N] + [('/educacional/', 'Educacional')]
-ATUAL = ' aria-current="page"'
 a = lambda t: html.escape(t, quote=True)
 
 EXTRA = '''
@@ -65,7 +65,7 @@ def pagina(n):
     url = f'https://www.minutei.app.br/sistema-para-{n["slug"]}/'
     h = n['hero']
     li = lambda L: ''.join(f'<li>{x}</li>' for x in L)
-    barra = ''.join(f'<a href="{u}"{ATUAL if t == n["nome"] else ""}>{t}</a>' for u, t in BARRA)
+    menu = barra(f'/sistema-para-{n["slug"]}/')
     icone = f'/img/sistemas/{n["slug"]}/icone.svg'
     passos = ''.join(f'''
       <li class="passo">
@@ -113,7 +113,7 @@ def pagina(n):
 </head>
 <body>
 
-<div class="produtos"><div class="wrap"><span>Minutei</span>{barra}</div></div>
+{menu}
 
 <header class="topo">
   <div class="wrap">
@@ -218,13 +218,12 @@ def pagina(n):
 <footer>
   <div class="wrap">
     <a href="/" aria-label="Minutei"><img src="/brand/minutei-logo-light.png" alt="Minutei" /></a>
-    <nav aria-label="Rodapé">{"".join(f'<a href="{u}">{t}</a>' for u, t in BARRA)}<a href="/privacidade/">Privacidade</a><a href="mailto:contato@minutei.app.br">contato@minutei.app.br</a></nav>
+    <nav aria-label="Rodapé">{"".join(f'<a href="{u}">{t}</a>' for u, t in ITENS)}<a href="/privacidade/">Privacidade</a><a href="mailto:contato@minutei.app.br">contato@minutei.app.br</a></nav>
     <p>© 2026 Minutei</p>
   </div>
 </footer>
 
 <script>
-  (function (b) {{ b.scrollLeft = b.querySelector('[aria-current]').offsetLeft - b.offsetLeft - 90; }})(document.querySelector('.produtos .wrap'));
   document.querySelectorAll('[data-evento]').forEach(function (a) {{
     a.addEventListener('click', function () {{ try {{ gtag('event', 'quero_ver', {{ posicao: a.dataset.evento, origem: 'sistema-{n["slug"]}' }}); }} catch (e) {{}} }});
   }});

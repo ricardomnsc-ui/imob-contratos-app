@@ -5,6 +5,7 @@ import html
 from produtos import PRODUTOS as _IMOB
 from outras_areas import OUTRAS_AREAS
 from ramos import CLINICAS
+from menu import barra
 
 E = html.escape
 SITE = "https://www.minutei.app.br"
@@ -116,7 +117,7 @@ def pagina_ramo(r):
 </head>
 <body>
 
-<div class="produtos"><div class="wrap"><span>Minutei</span><a href="/">CRM</a><a href="/contratos/">Contratos</a><a href="/educacional/">Educacional</a><a href="/{r['slug']}/" aria-current="page">{E(r['nome'])}</a></div></div>
+{barra('/educacional/')}
 
 <header class="topo">
   <div class="wrap">
@@ -171,7 +172,7 @@ def pagina_ramo(r):
         <h2 id="sistema-t">{E(t['sistema_h'])}</h2>
         <p>{E(t['sistema_p'])}</p>
         <ul class="checks">{sis}</ul>
-        <small>{E(t['sistema_nota'])}</small>
+        <small>{E(t['sistema_nota'])} <a href="/sistema-para-{r['slug']}/">Ver as telas</a></small>
       </div>
       <form id="formRamo">
         <h3>Quero saber quando abrir</h3>

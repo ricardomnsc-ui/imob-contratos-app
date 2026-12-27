@@ -44,7 +44,7 @@ CLINICAS = {
   "sistema_h": "O sistema do Minutei para clínicas",
   "sistema_p": "Do anúncio até a avaliação marcada. O sistema vai mostrar quem chamou, quem respondeu e quem ficou esperando. Ainda não está à venda: deixe o seu e-mail para saber quando abrir.",
   "sistema_itens": [
-    "Interessados do Instagram e do Facebook direto no sistema",
+    "Página de contato para a bio e os anúncios",
     "Fila de atendimento, com prazo para responder",
     "Funil com as etapas que a clínica definir",
     "Retorno do dia, com a mensagem pronta para o WhatsApp",
