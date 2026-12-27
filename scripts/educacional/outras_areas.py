@@ -11,6 +11,7 @@ AREAS = {
   "autonomos": "Autônomos e prestadores",
   "carros": "Lojas de carros",
   "comercio": "Lojas, restaurantes e salões",
+  "temporada": "Locação por temporada",
 }
 
 _FAQ_REGRAS = ("E se as regras mudarem?", "O material é a edição de dezembro de 2026 e mostra quais pontos ainda podem mudar, para você acompanhar.")
@@ -460,3 +461,8 @@ OUTRAS_AREAS = [
     ],
   },
 ]
+
+# Locação por temporada e os dois novos do comércio (27/12/2026).
+from temporada import TEMPORADA, COMERCIO_NOVOS  # noqa: E402
+
+OUTRAS_AREAS += COMERCIO_NOVOS + TEMPORADA
