@@ -1,5 +1,5 @@
 # Gera public/sistema-para-<nicho>/index.html a partir de nichos.py.
-# O visual vem do <style> da home (public/index.html): mudou lá, rode de novo aqui.
+# O visual vem do <style> da página do Minutei Imob (public/imob/index.html): mudou lá, rode de novo aqui.
 #   python3 scripts/sistemas/gerar.py
 import re, pathlib, html, sys
 from PIL import Image
@@ -7,7 +7,7 @@ from nichos import N, MOSTRAR_PRECO
 sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent))
 from menu import barra, ITENS  # noqa: E402
 R = pathlib.Path(__file__).resolve().parents[2] / 'public'
-HOME = (R / 'index.html').read_text(encoding='utf-8')
+HOME = (R / 'imob' / 'index.html').read_text(encoding='utf-8')
 ESTILO = re.search(r'<style>(.*?)</style>', HOME, re.S).group(1)
 MEDIDA = re.search(r'(<!-- Google tag.*?)<meta charset', HOME, re.S)
 MEDIDA = MEDIDA.group(1) if MEDIDA else re.search(r'(<script async src="https://www\.googletagmanager.*?)<meta charset', HOME, re.S).group(1)
