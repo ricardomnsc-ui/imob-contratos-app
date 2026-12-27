@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Gerado por scripts/sistemas/gerar.py. Edite nichos.py, não este arquivo. -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-14TMWXS8BM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-14TMWXS8BM');
+  gtag('config', 'AW-18326486969');
+</script>
+<script>
+  if (/(^|\.)minutei\.app\.br$/.test(location.hostname)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1214985840966488'); fbq('track', 'PageView');
+  }
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Minutei Síndicos: sistema para síndico profissional</title>
+<meta name="description" content="Vistoria, demandas, fornecedores e relatório do conselho no mesmo lugar. Para síndicos profissionais que cuidam de vários condomínios." />
+<link rel="canonical" href="https://www.minutei.app.br/sistema-para-sindicos/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Minutei Síndicos: Prove o seu trabalho em cada condomínio" />
+<meta property="og:description" content="Vistoria, demandas, fornecedores e relatório do conselho no mesmo lugar. Para síndicos profissionais que cuidam de vários condomínios." />
+<meta property="og:url" content="https://www.minutei.app.br/sistema-para-sindicos/" />
+<meta property="og:image" content="https://www.minutei.app.br/img/sistemas/sindicos/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="/img/sistemas/sindicos/icone.svg" />
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=2" />
+<link rel="preload" href="/brand/fonts/Metropolis-ExtraBold.woff" as="font" type="font/woff" crossorigin />
+<style>
+  /* Metropolis é a letra do próprio CRM: a página fala com a mesma voz do produto. */
+  @font-face { font-family: Metropolis; src: url(/brand/fonts/Metropolis-Regular.woff) format("woff"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Metropolis; src: url(/brand/fonts/Metropolis-SemiBold.woff) format("woff"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: Metropolis; src: url(/brand/fonts/Metropolis-ExtraBold.woff) format("woff"); font-weight: 800; font-display: swap; }
+
+  :root {
+    --ink: #0A1628;        /* marinho do menu do CRM */
+    --ink-2: #33435A;      /* texto corrido */
+    --muted: #5B6B80;
+    --paper: #F7F9FC;      /* fundo do CRM */
+    --white: #FFFFFF;
+    --line: #E3E8F0;
+    --acao: #FF6B2B;       /* laranja: só para o que se clica e para o que é urgente */
+    --acao-escuro: #E2551A;
+    --acao-texto: #B23F0C; /* laranja legível como texto sobre fundo claro */
+    --fluxo: #3B9CFF;      /* azul: o caminho do negócio */
+    --ok: #15803D;
+    --raio: 12px;
+    --sombra: 0 1px 2px rgba(10,22,40,.06), 0 12px 32px -12px rgba(10,22,40,.22);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { margin: 0; background: var(--white); color: var(--ink-2); font: 400 17px/1.6 Metropolis, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { color: var(--ink); font-weight: 800; margin: 0; letter-spacing: -.02em; }
+  h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.02; }
+  h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.08; }
+  h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.01em; }
+  p { margin: 0; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .lead { font-size: 20px; line-height: 1.55; color: var(--ink-2); max-width: 36em; }
+  :focus-visible { outline: 3px solid var(--fluxo); outline-offset: 3px; border-radius: 6px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Botões: laranja = ação principal, contorno = alternativa */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; font: 600 16px/1 Metropolis, system-ui, sans-serif; text-decoration: none; cursor: pointer; border: 2px solid transparent; transition: background .15s, border-color .15s, color .15s; white-space: nowrap; }
+  .btn-acao { background: var(--acao); color: #fff; }
+  .btn-acao:hover { background: var(--acao-escuro); }
+  .btn-contorno { border-color: var(--ink); color: var(--ink); background: transparent; }
+  .btn-contorno:hover { background: var(--ink); color: #fff; }
+  .btn-claro { border-color: rgba(255,255,255,.5); color: #fff; }
+  .btn-claro:hover { background: #fff; color: var(--ink); }
+  .btn-lg { min-height: 56px; padding: 0 26px; font-size: 16px; }
+
+  /* Barra de produtos Minutei */
+  .produtos { background: var(--ink); color: #A9B6C8; font-size: 13px; }
+  .produtos .wrap { display: flex; gap: 4px; align-items: center; min-height: 36px; overflow-x: auto; }
+  .produtos span { font-weight: 600; color: #fff; margin-right: 8px; }
+  .produtos a { text-decoration: none; padding: 4px 10px; border-radius: 999px; }
+  .produtos a:hover { color: #fff; background: rgba(255,255,255,.08); }
+  .produtos a[aria-current] { color: #fff; background: rgba(255,107,43,.25); }
+
+  /* Topo */
+  .topo { position: sticky; top: 0; z-index: 30; background: rgba(247,249,252,.92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+  .topo .wrap { display: flex; align-items: center; gap: 24px; min-height: 68px; }
+  .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+  .marca img { height: 30px; width: auto; }
+  .marca b { color: var(--fluxo); font-weight: 800; }
+  .topo nav { display: flex; gap: 22px; margin-left: auto; align-items: center; font-size: 15px; font-weight: 600; }
+  .topo nav a { text-decoration: none; color: var(--ink-2); }
+  .topo nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .topo .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
+  @media (max-width: 900px) { .topo nav .so-largo { display: none; } }
+  @media (max-width: 520px) { .topo nav { gap: 14px; } .topo .entrar { display: none; } .marca span { display: none; } }
+
+  /* Hero */
+  .hero { background: var(--paper); overflow: hidden; padding: 72px 0 0; }
+  .hero-grade { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 48px; align-items: start; }
+  .hero h1 { margin-bottom: 24px; font-size: clamp(40px, 3.75vw, 54px); line-height: 1.04; }
+  .hero .lead { margin-bottom: 32px; }
+  .hero-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .garantias { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; color: var(--muted); padding: 0; margin: 0 0 32px; list-style: none; }
+  .garantias li::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); margin-right: 8px; vertical-align: 2px; }
+  .fundador { border-left: 3px solid var(--acao); padding: 4px 0 4px 16px; font-size: 16px; max-width: 30em; }
+  .fundador strong { color: var(--ink); }
+  .hero-visual { position: relative; margin-right: -180px; padding-bottom: 72px; }
+  .hero-visual .tela { width: 100%; }
+  .hero-visual .celular { position: absolute; left: -36px; bottom: 32px; width: 190px; }
+  @media (max-width: 1100px) { .hero-visual { margin-right: -24px; } }
+  @media (max-width: 900px) {
+    .hero { padding-top: 48px; }
+    .hero-grade { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { margin: 0 -24px 0 0; padding-bottom: 40px; }
+    .hero-visual .celular { left: auto; right: 24px; bottom: 16px; width: 150px; }
+    /* No celular o produto sobe para logo depois dos botões: quem vem do
+       Instagram vê a tela na primeira dobra, e os selos e o preço vêm depois. */
+    .hero-grade { gap: 0; }
+    .hero-texto { display: contents; }
+    .hero h1 { order: 1; } .hero .lead { order: 2; } .hero-acoes { order: 3; margin-bottom: 28px; }
+    .hero-visual { order: 4; }
+    .garantias { order: 5; } .fundador { order: 6; margin-bottom: 56px; }
+  }
+
+  /* Molduras das telas reais */
+  .tela { background: #fff; border-radius: var(--raio); box-shadow: var(--sombra); border: 1px solid var(--line); overflow: hidden; }
+  .tela-barra { display: flex; align-items: center; height: 32px; padding: 0 14px; background: #EEF2F7; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .tela-barra span { background: #fff; border-radius: 6px; padding: 2px 12px; margin: 0 auto; }
+  .celular { background: var(--ink); border-radius: 30px; padding: 8px; box-shadow: var(--sombra); }
+  .celular img { border-radius: 23px; }
+
+  /* "No lugar de" */
+  .troca { border-bottom: 1px solid var(--line); padding: 28px 0; background: #fff; }
+  .troca .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; }
+  .troca p { font-weight: 600; color: var(--ink); font-size: 16px; }
+  .troca ul { display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; padding: 0; margin: 0; }
+  .troca li { font-size: 18px; color: var(--muted); text-decoration: line-through; text-decoration-color: var(--acao); text-decoration-thickness: 2px; }
+
+  section { scroll-margin-top: 80px; }
+
+  /* A dor: situações da semana, antes de qualquer recurso */
+  .dor { padding-top: 96px; }
+  .dor-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; list-style: none; padding: 0; margin: 0; }
+  .dor-lista li { border-top: 3px solid var(--ink); padding-top: 20px; }
+  .dor-lista h3 { font-size: 20px; margin-bottom: 8px; }
+  .dor-lista p { font-size: 16px; color: var(--muted); }
+  .dor-fecho { margin-top: 56px; font-size: 20px; line-height: 1.5; max-width: 40em; }
+  .dor-fecho strong { color: var(--ink); }
+  @media (max-width: 900px) { .dor-lista { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .dor-lista { grid-template-columns: 1fr; gap: 24px; } .dor { padding-top: 72px; } .dor-fecho { font-size: 18px; margin-top: 40px; } }
+  .secao { padding: 112px 0; }
+  .secao-cab { max-width: 760px; margin-bottom: 64px; }
+  .secao-cab h2 { margin-bottom: 18px; }
+
+  /* Prova: uma imobiliária de verdade */
+  .prova { background: var(--ink); color: #C9D3E0; }
+  .prova h2 { color: #fff; }
+  .prova-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+  .prova .lead { color: #C9D3E0; margin: 20px 0 28px; }
+  .prova-numeros { display: flex; flex-wrap: wrap; gap: 28px 40px; margin: 0 0 32px; padding: 0; list-style: none; }
+  .prova-numeros b { display: block; font-size: 40px; line-height: 1; color: #fff; font-weight: 800; letter-spacing: -.02em; }
+  .prova-numeros span { font-size: 15px; }
+  .prova-visual { position: relative; }
+  .prova-visual .celular { position: absolute; right: -16px; bottom: -40px; width: 170px; border: 1px solid rgba(255,255,255,.15); }
+  .prova .tela { border-color: rgba(255,255,255,.12); }
+  @media (max-width: 900px) { .prova-grade { grid-template-columns: 1fr; } .prova-visual .celular { right: 8px; width: 120px; bottom: -24px; } }
+
+  /* O caminho do negócio: sequência real, por isso numerada */
+  .caminho { position: relative; list-style: none; margin: 0; padding: 0; counter-reset: passo; }
+  .caminho::before { content: ""; position: absolute; left: 21px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--fluxo), var(--fluxo)) no-repeat; background-size: 2px 100%; opacity: .45; }
+  .passo { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; padding: 0 0 120px 80px; align-items: start; }
+  .passo:last-child { padding-bottom: 0; }
+  .passo::before { counter-increment: passo; content: counter(passo); position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 2px solid var(--fluxo); color: var(--ink); font-weight: 800; font-size: 18px; display: grid; place-items: center; }
+  .passo-etapa { font-size: 15px; font-weight: 600; color: var(--fluxo); margin: 10px 0 10px; }
+  .passo h3 { font-size: 30px; line-height: 1.12; letter-spacing: -.02em; margin-bottom: 16px; }
+  .passo p { margin-bottom: 18px; }
+  .itens { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 16px; }
+  .itens li { padding-left: 22px; position: relative; }
+  .itens li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--ink); }
+  .passo-visual { position: relative; }
+  .passo-visual.com-celular { padding-right: 120px; }
+  .passo-visual.com-celular .celular { position: absolute; right: 0; top: 48px; width: 210px; }
+  .so-celular { max-width: 300px; }
+  @media (max-width: 900px) {
+    .caminho::before { left: 17px; }
+    .passo { grid-template-columns: 1fr; gap: 28px; padding: 0 0 80px 56px; }
+    .passo::before { width: 36px; height: 36px; font-size: 16px; }
+    .passo h3 { font-size: 26px; }
+    .passo-visual { margin-right: -24px; }
+    .passo-visual.com-celular { padding-right: 0; }
+    .passo-visual.com-celular .celular { position: static; width: 200px; margin-top: 16px; }
+  }
+
+  /* Gestão */
+  .gestao { background: var(--paper); }
+  .gestao-grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+  @media (max-width: 900px) { .gestao-grade { grid-template-columns: 1fr; } }
+
+  /* Mais módulos: lista corrida, não cartões */
+  .modulos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; margin: 0; }
+  .modulos div { padding: 22px 0; border-top: 1px solid var(--line); }
+  .modulos dt { font-weight: 800; color: var(--ink); font-size: 18px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+  .ico { flex: none; width: 40px; height: 40px; border-radius: 10px; background: #EAF4FF; color: #1F7FE0; display: grid; place-items: center; }
+  .ico svg { width: 22px; height: 22px; }
+  .modulos dd { margin: 0; font-size: 16px; color: var(--muted); }
+  @media (max-width: 900px) { .modulos { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .modulos { grid-template-columns: 1fr; } }
+
+  /* Migração: faixa escura com o mapa do que entra e do que sai */
+  .migracao { background: var(--ink); color: #C9D3E0; }
+  .migracao h2, .migracao h3 { color: #fff; }
+  .migracao .lead { color: #C9D3E0; }
+  .migra-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; list-style: none; padding: 0; margin: 0; }
+  .migra-lista li { border-top: 1px solid rgba(255,255,255,.15); padding-top: 24px; }
+  .migra-lista h3 { margin-bottom: 10px; }
+  .migra-lista p { font-size: 16px; }
+  .integra { display: grid; grid-template-columns: minmax(0, 4fr) minmax(48px, 1.4fr) minmax(0, 3fr) minmax(48px, 1.4fr) minmax(0, 4fr); grid-template-rows: auto 1fr; gap: 0; margin: 0 0 80px; }
+  .integra-rot { grid-row: 1; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8FA1B8; margin-bottom: 14px; }
+  .integra-rot.sai { grid-column: 5; }
+  .integra ul { grid-row: 2; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .integra .entra { grid-template-rows: repeat(4, 1fr); }
+  .integra .saem { grid-column: 5; grid-template-rows: repeat(3, 1fr); }
+  .integra li { display: flex; flex-direction: column; justify-content: center; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 12px 16px; }
+  .integra li b { color: #fff; font-size: 16px; }
+  .integra li span { font-size: 14px; color: #A9B6C8; line-height: 1.4; }
+  .integra svg.fio { grid-row: 2; width: 100%; height: 100%; display: block; color: var(--fluxo); }
+  .integra svg.fio.a { grid-column: 2; } .integra svg.fio.b { grid-column: 4; }
+  .integra-centro { grid-row: 2; grid-column: 3; align-self: center; background: #fff; border-radius: 18px; padding: 28px 20px; text-align: center; box-shadow: 0 0 0 8px rgba(59,156,255,.16), 0 24px 48px -16px rgba(0,0,0,.5); }
+  .integra-centro img { width: 48px; height: 48px; margin: 0 auto 12px; }
+  .integra-centro b { display: block; color: var(--ink); font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+  .integra-centro span { font-size: 14px; color: var(--muted); }
+  @media (max-width: 900px) {
+    .integra { grid-template-columns: 1fr; grid-template-rows: none; margin-bottom: 56px; }
+    .integra > * { grid-column: 1 !important; grid-row: auto !important; }
+    .integra svg.fio { display: none; }
+    .integra ul { grid-template-rows: none !important; }
+    .integra-centro { margin: 28px 0; position: relative; }
+    .integra-centro::before, .integra-centro::after { content: ""; position: absolute; left: 50%; width: 2px; height: 28px; background: var(--fluxo); opacity: .6; }
+    .integra-centro::before { top: -28px; } .integra-centro::after { bottom: -28px; }
+    .integra-rot.sai { margin-top: 0; }
+  }
+  @media (max-width: 900px) { .migra-lista { grid-template-columns: 1fr; gap: 32px; } }
+
+  /* Planos: uma régua só, dividida — como a faixa de números do CRM */
+  .planos-faixa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; }
+  .plano { padding: 32px 28px; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  .plano:last-child { border-right: 0; }
+  .plano.destaque { background: var(--paper); box-shadow: inset 0 4px 0 var(--acao); }
+  .plano-nome { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink); font-size: 22px; }
+  .plano-nome small { font-size: 13px; font-weight: 600; color: var(--acao-texto); background: #FFEDE4; padding: 3px 10px; border-radius: 999px; letter-spacing: 0; }
+  .plano-para { font-size: 15px; color: var(--muted); margin: 6px 0 22px; min-height: 2.6em; }
+  .preco { display: flex; align-items: baseline; gap: 6px; color: var(--ink); }
+  .preco b { font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -.03em; }
+  .preco span { font-size: 16px; color: var(--muted); }
+  .preco-cheio { font-size: 15px; color: var(--muted); margin: 8px 0 24px; }
+  .preco-cheio s { text-decoration-color: var(--acao); }
+  .plano .itens { margin-bottom: 28px; flex: 1; }
+  .plano .btn { width: 100%; }
+  .nota-planos { margin-top: 20px; font-size: 15px; color: var(--muted); max-width: 60em; }
+  .pro { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; padding: 32px; border-radius: 20px; background: var(--ink); color: #C9D3E0; }
+  .pro h3 { color: #fff; font-size: 26px; margin-bottom: 10px; }
+  .pro-precos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+  .pro-precos li { border-left: 2px solid rgba(255,255,255,.2); padding-left: 16px; font-size: 15px; }
+  .pro-precos b { display: block; color: #fff; font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+  @media (max-width: 900px) {
+    .planos-faixa { grid-template-columns: 1fr; }
+    .plano { border-right: 0; border-bottom: 1px solid var(--line); }
+    .plano:last-child { border-bottom: 0; }
+    .plano-para { min-height: 0; }
+    .pro { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { .pro-precos { grid-template-columns: 1fr; } }
+
+  /* Transparência */
+  .duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .duas-colunas h3 { margin-bottom: 6px; }
+  .duas-colunas > div > p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+  .lista-feito, .lista-vem { list-style: none; padding: 0; margin: 0; }
+  .lista-feito li, .lista-vem li { padding: 12px 0 12px 32px; border-top: 1px solid var(--line); position: relative; font-size: 16px; }
+  .lista-feito li::before { content: ""; position: absolute; left: 4px; top: 17px; width: 12px; height: 7px; border-left: 2.5px solid var(--ok); border-bottom: 2.5px solid var(--ok); transform: rotate(-45deg); }
+  .lista-vem li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--fluxo); }
+  @media (max-width: 900px) { .duas-colunas { grid-template-columns: 1fr; gap: 40px; } }
+
+  /* Conversa */
+  .conversa { background: var(--ink); color: #C9D3E0; }
+  .conversa h2 { color: #fff; margin-bottom: 18px; }
+  .conversa-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: start; }
+  .conversa .lead { color: #C9D3E0; }
+  .conversa .lead + .lead { margin-top: 16px; font-size: 17px; }
+  form.ficha { background: #fff; color: var(--ink-2); border-radius: 20px; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .campo { display: flex; flex-direction: column; gap: 6px; }
+  .campo.inteiro { grid-column: 1 / -1; }
+  .campo label { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .campo label small { font-weight: 400; color: var(--muted); }
+  .campo input, .campo select { font: 400 16px Metropolis, system-ui, sans-serif; color: var(--ink); min-height: 48px; padding: 0 14px; border: 1.5px solid #CDD5E0; border-radius: 10px; background: #fff; width: 100%; }
+  .campo input:focus, .campo select:focus { border-color: var(--fluxo); outline: none; box-shadow: 0 0 0 3px rgba(59,156,255,.25); }
+  .isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .ficha .btn { grid-column: 1 / -1; width: 100%; }
+  .ficha-aviso { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+  .ficha-msg { grid-column: 1 / -1; font-size: 15px; font-weight: 600; min-height: 1.4em; }
+  .ficha-msg.erro { color: #B42318; }
+  .ficha-ok { grid-column: 1 / -1; text-align: left; padding: 8px 0; }
+  .ficha-ok h3 { margin-bottom: 8px; }
+  @media (max-width: 900px) { .conversa-grade { grid-template-columns: 1fr; gap: 40px; } }
+  @media (max-width: 520px) { form.ficha { grid-template-columns: 1fr; padding: 24px 20px; } }
+
+  /* Dúvidas */
+  .duvidas { max-width: 820px; }
+  .duvidas details { border-top: 1px solid var(--line); }
+  .duvidas details:last-child { border-bottom: 1px solid var(--line); }
+  .duvidas summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; font-weight: 800; color: var(--ink); font-size: 19px; position: relative; }
+  .duvidas summary::-webkit-details-marker { display: none; }
+  .duvidas summary::after { content: ""; position: absolute; right: 8px; top: 30px; width: 10px; height: 10px; border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform: rotate(45deg); transition: transform .2s; }
+  .duvidas details[open] summary::after { transform: rotate(-135deg); top: 34px; }
+  .duvidas details p { padding: 0 0 22px; max-width: 42em; }
+
+  /* Fechamento */
+  .final { background: var(--paper); text-align: left; }
+  .final .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; }
+  .final h2 { font-size: clamp(34px, 5vw, 56px); }
+  .final .lead { margin-top: 18px; }
+  .final-acoes { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+  .final-acoes small { font-size: 14px; color: var(--muted); }
+  @media (max-width: 900px) { .final .wrap { grid-template-columns: 1fr; } }
+
+  footer { background: var(--ink); color: #A9B6C8; font-size: 15px; padding: 48px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: #fff; text-decoration: underline; }
+  footer img { height: 26px; width: auto; }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .lead { font-size: 18px; }
+    .hero h1 { font-size: 36px; }
+    .secao { padding: 80px 0; }
+    .secao-cab { margin-bottom: 44px; }
+    .wrap { padding: 0 16px; }
+    .hero-visual, .passo-visual { margin-right: -16px; }
+    .btn-lg { width: 100%; }
+  }
+  :root { --nicho: #0B7A70; --nicho-claro: #4FD1C1; }
+  /* Próprio das páginas por nicho */
+  .marca b { color: var(--nicho); }
+  .marca img { border-radius: 7px; }
+  .topo nav a.btn-acao, .topo nav a.btn-acao:hover { color: #fff; text-decoration: none; }
+  .passo-etapa { color: var(--nicho); }
+  .situacao { border-left: 3px solid var(--nicho); padding: 4px 0 4px 16px; font-size: 16px; max-width: 31em; }
+  .situacao strong { color: var(--ink); }
+  .dor .secao-cab { margin-bottom: 48px; }
+  .dor-lista li { border-top-color: var(--nicho); }
+  .passo-visual.so { display: flex; justify-content: center; background: color-mix(in srgb, var(--nicho) 9%, #fff); border-radius: 20px; padding: 40px 24px; }
+  .passo-visual .so-celular { width: 100%; max-width: 280px; }
+  .destaque-n { background: var(--ink); color: #C9D3E0; overflow: hidden; }
+  .destaque-n h2 { color: #fff; }
+  .destaque-n p { margin-top: 20px; font-size: 19px; line-height: 1.55; }
+  .destaque-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+  .destaque-n .papel { margin: 0; border-top: 6px solid var(--nicho-claro); background: #fff; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+  .destaque-n .celular { margin: 0 auto; max-width: 300px; border: 1px solid rgba(255,255,255,.18); }
+  .modulos div { padding: 24px 0; }
+  .modulos dt { display: block; }
+  .previsto { display: grid; gap: 0 48px; border-top: 2px solid var(--ink); }
+  .previsto li { padding: 28px 0; }
+  .previsto b { display: block; font-size: 44px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); margin: 8px 0; }
+  .previsto b small { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .previsto { list-style: none; padding: 0; margin: 0; }
+  .conversa .lead a { color: #fff; }
+  @media (min-width: 901px) { .previsto { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    .destaque-grade { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { margin-top: 64px; }
+    .situacao { order: 6; margin-bottom: 56px; }
+    .passo-visual.so { margin-right: 0; padding: 28px 16px; }
+    .previsto li + li { border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<div class="produtos"><div class="wrap"><span>Minutei</span><a href="/">CRM</a><a href="/contratos/">Contratos</a><a href="/sistema-para-sindicos/" aria-current="page">Síndicos</a><a href="/sistema-para-clinicas/">Clínicas</a><a href="/sistema-para-arquitetos/">Arquitetos</a><a href="/sistema-para-veiculos/">Veículos</a><a href="/sistema-para-temporada/">Temporada</a><a href="/educacional/">Educacional</a></div></div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="/sistema-para-sindicos/" aria-label="Minutei Síndicos, início"><img src="/img/sistemas/sindicos/icone.svg" alt="" width="30" height="30" /><span>Minutei <b>Síndicos</b></span></a>
+    <nav aria-label="Seções">
+      <a class="so-largo" href="#como-funciona">Como funciona</a>
+      <a class="so-largo" href="#preco">Preço</a>
+      <a class="so-largo" href="#duvidas">Dúvidas</a>
+      <a class="btn btn-acao" href="#conversa" data-evento="topo">Quero ver funcionando</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grade">
+    <div class="hero-texto">
+      <h1>Prove o seu trabalho em cada condomínio.</h1>
+      <p class="lead">O problema da vistoria vira demanda, o fornecedor avisa quando termina e o conselho acompanha pelo celular. No fim do mês, o relatório já está pronto.</p>
+      <div class="hero-acoes">
+        <a class="btn btn-acao btn-lg" href="#conversa" data-evento="hero">Quero ver funcionando</a>
+        <a class="btn btn-contorno btn-lg" href="#como-funciona">Ver as telas</a>
+      </div>
+      <p class="situacao"><strong>Ainda não está à venda.</strong> Para síndicos profissionais que cuidam de vários condomínios. Quem deixar o contato agora vê o sistema primeiro.</p>
+    </div>
+    <div class="hero-visual">
+      <figure class="tela" style="margin:0"><img src="/img/sistemas/sindicos/hoje.webp" srcset="/img/sistemas/sindicos/hoje.webp 1120w, /img/sistemas/sindicos/hoje@2x.webp 2240w" sizes="(max-width: 900px) 100vw, 760px" width="1120" height="700" alt="Início do Minutei Síndicos: demanda atrasada, manutenção e vistoria de hoje, seguro e contrato perto de vencer." fetchpriority="high" /></figure>
+      <div class="celular"><img src="/img/sistemas/sindicos/link-conselho.webp" srcset="/img/sistemas/sindicos/link-conselho.webp 390w, /img/sistemas/sindicos/link-conselho@2x.webp 780w" sizes="190px" width="390" height="844" alt="Link do conselho no celular: demandas em aberto, resolvidas e próximas manutenções." loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<div class="troca">
+  <div class="wrap">
+    <p>Um sistema no lugar de:</p>
+    <ul><li>foto perdida no WhatsApp</li><li>caderno de vistoria</li><li>planilha de manutenção</li><li>noite montando relatório</li></ul>
+  </div>
+</div>
+
+<section class="dor secao" aria-labelledby="dor-t">
+  <div class="wrap">
+    <div class="secao-cab"><h2 id="dor-t">“O síndico não faz nada.” Você fez, só não tem como mostrar.</h2><p class="lead">A foto ficou no celular. O combinado, no WhatsApp. O prazo, na sua cabeça.</p></div>
+    <ul class="dor-lista"><li><h3>A vistoria no papel</h3><p>Você anotou cinco problemas no prédio. Na semana seguinte, lembra de três.</p></li><li><h3>O fornecedor que sumiu</h3><p>Ele disse que resolveu o portão. Ninguém viu, ninguém fotografou.</p></li><li><h3>O vencimento esquecido</h3><p>Seguro, extintor, contrato do elevador: cada um com uma data, nenhum com aviso.</p></li><li><h3>A pergunta do conselho</h3><p>“O que foi feito este mês?” E você passa a noite juntando conversa.</p></li></ul>
+  </div>
+</section>
+
+<section class="secao" id="como-funciona" aria-labelledby="caminho-t" style="padding-top:0">
+  <div class="wrap">
+    <div class="secao-cab"><h2 id="caminho-t">Da vistoria ao conselho, sem anotar duas vezes.</h2><p class="lead">Você registra uma vez, andando pelo prédio. O resto sai daí.</p></div>
+    <ol class="caminho">
+      <li class="passo">
+        <div>
+          <p class="passo-etapa">Vistoria</p>
+          <h3>Ande pelo prédio e marque.</h3>
+          <p>Cada área com um toque: bom, atenção ou problema. Escreva o que viu e tire a foto na hora.</p>
+          <ul class="itens"><li>Lista de áreas que você ajusta para cada prédio</li><li>Vistoria que se repete todo mês</li><li>Relatório da vistoria com as fotos</li></ul>
+        </div>
+        <figure class="passo-visual so" style="margin-left:0;margin-top:0;margin-bottom:0"><div class="celular so-celular"><img src="/img/sistemas/sindicos/aberto.webp" srcset="/img/sistemas/sindicos/aberto.webp 390w, /img/sistemas/sindicos/aberto@2x.webp 780w" sizes="280px" width="390" height="844" alt="Vistoria aberta no celular, com garagem marcada como problema e extintores como atenção." loading="lazy" /></div></figure>
+      </li>
+      <li class="passo">
+        <div>
+          <p class="passo-etapa">Demanda</p>
+          <h3>O problema vira demanda sozinho.</h3>
+          <p>Com prioridade, prazo e responsável. O que atrasou aparece em vermelho, antes de alguém reclamar.</p>
+          <ul class="itens"><li>Etapas de aberta a resolvida</li><li>Foto do antes e do depois</li><li>Custo visível só para o administrador</li></ul>
+        </div>
+        <figure class="passo-visual" style="margin-left:0;margin-top:0;margin-bottom:0"><div class="tela"><img src="/img/sistemas/sindicos/demandas.webp" srcset="/img/sistemas/sindicos/demandas.webp 1120w, /img/sistemas/sindicos/demandas@2x.webp 2240w" sizes="(max-width: 900px) 100vw, 700px" width="1120" height="700" alt="Quadro de demandas com as etapas aberta, em andamento, aguardando terceiro e resolvida." loading="lazy" /></div></figure>
+      </li>
+      <li class="passo">
+        <div>
+          <p class="passo-etapa">Fornecedor</p>
+          <h3>Ele avisa quando termina e manda a foto.</h3>
+          <p>O fornecedor abre um link no celular, sem senha, e vê só os serviços dele. Quem encerra é você, depois de conferir.</p>
+          <ul class="itens"><li>Endereço e prazo de cada serviço</li><li>Botões de comecei, enviar foto e terminei</li><li>Custo e observação não aparecem</li></ul>
+        </div>
+        <figure class="passo-visual so" style="margin-left:0;margin-top:0;margin-bottom:0"><div class="celular so-celular"><img src="/img/sistemas/sindicos/link-fornecedor.webp" srcset="/img/sistemas/sindicos/link-fornecedor.webp 390w, /img/sistemas/sindicos/link-fornecedor@2x.webp 780w" sizes="280px" width="390" height="844" alt="Tela do fornecedor no celular com o serviço do portão e os botões Comecei, Enviar foto e Terminei." loading="lazy" /></div></figure>
+      </li>
+      <li class="passo">
+        <div>
+          <p class="passo-etapa">Manutenção</p>
+          <h3>A próxima revisão já está marcada.</h3>
+          <p>Elevador, caixa d’água, extintores: concluiu uma, a seguinte entra na data certa.</p>
+          <ul class="itens"><li>Plano pronto para começar, com intervalos que você ajusta</li><li>Aviso de seguro, licença e contrato perto de vencer</li><li>Fornecedor ligado a cada manutenção</li></ul>
+        </div>
+        <figure class="passo-visual" style="margin-left:0;margin-top:0;margin-bottom:0"><div class="tela"><img src="/img/sistemas/sindicos/manutencoes.webp" srcset="/img/sistemas/sindicos/manutencoes.webp 1120w, /img/sistemas/sindicos/manutencoes@2x.webp 2240w" sizes="(max-width: 900px) 100vw, 700px" width="1120" height="700" alt="Quadro de manutenções programadas de elevador, caixa d’água e extintores." loading="lazy" /></div></figure>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="destaque-n secao" aria-labelledby="dest-t">
+  <div class="wrap destaque-grade">
+    <div><h2 id="dest-t">O mês inteiro numa folha que o conselho entende.</h2><p>O que foi resolvido, o que está em aberto e o que vem a seguir. O relatório sai do que você já registrou.</p><p>Entre uma reunião e outra, o conselho acompanha pelo link, sem senha. No link, custo, nome de fornecedor e observação interna não aparecem.</p></div>
+    <figure class="papel"><img src="/img/sistemas/sindicos/relatorio.webp" srcset="/img/sistemas/sindicos/relatorio.webp 920w, /img/sistemas/sindicos/relatorio@2x.webp 1840w" sizes="(max-width: 900px) 100vw, 640px" width="920" height="941" alt="Relatório para o conselho do Residencial Aurora, com demandas resolvidas, em aberto e próximas manutenções." loading="lazy" /></figure>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="mais-t">
+  <div class="wrap">
+    <div class="secao-cab"><h2 id="mais-t">E o que mais vem junto.</h2></div>
+    <dl class="modulos"><div><dt>Jornal dos moradores</dt><dd>O que melhorou no mês, pronto para enviar. Barulho e documentos ficam de fora.</dd></div><div><dt>Documentos</dt><dd>Convenção, atas, seguros e licenças de cada condomínio, com aviso de vencimento.</dd></div><div><dt>Novos condomínios</dt><dd>Um funil para as propostas que você está negociando.</dd></div><div><dt>Página de contato</dt><dd>Um endereço para a sua bio. Quem preenche entra no funil.</dd></div><div><dt>Resumo por e-mail</dt><dd>O que vence hoje e o que atrasou, às 7h.</dd></div><div><dt>Equipe</dt><dd>Cada pessoa com o seu acesso, em quantos condomínios precisar.</dd></div></dl>
+  </div>
+</section>
+
+<section class="secao" id="preco" aria-labelledby="preco-t">
+  <div class="wrap">
+    <div class="secao-cab"><h2 id="preco-t">Um preço por síndico, não por morador.</h2><p class="lead">Este é o preço previsto para o lançamento. Ainda não dá para contratar.</p></div>
+    <ul class="previsto"><li><h3>Solo</h3><b>R$ 149 <small>por mês</small></b><p>Até 5 condomínios.</p></li><li><h3>Pro</h3><b>R$ 299 <small>por mês</small></b><p>Até 15 condomínios.</p></li><li><h3>Condomínio extra</h3><b>R$ 19 <small>por mês</small></b><p>Some quando a carteira crescer.</p></li></ul>
+  </div>
+</section>
+
+<section class="conversa secao" id="conversa" aria-labelledby="conversa-t">
+  <div class="wrap conversa-grade">
+    <div>
+      <h2 id="conversa-t">Veja funcionando em 20 minutos.</h2>
+      <p class="lead">Deixe seu contato e a gente chama você no WhatsApp. Você conta como trabalha hoje e vê o sistema com a tela aberta.</p>
+      <p class="lead">Estamos ouvindo quem vive essa rotina antes de abrir. O que faltar para você entra na nossa lista.</p>
+      
+    </div>
+    <form class="ficha" id="ficha" novalidate>
+      <div class="campo inteiro"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required maxlength="120" /></div>
+      <div class="campo"><label for="f-whats">WhatsApp</label><input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 99999-9999" required maxlength="30" /></div>
+      <div class="campo"><label for="f-email">E-mail <small>(opcional)</small></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" /></div>
+      <div class="campo inteiro"><label for="f-emp">Sua empresa <small>(opcional)</small></label><input id="f-emp" name="imobiliaria" autocomplete="organization" maxlength="160" /></div>
+      <div class="campo"><label for="f-tam">Quantos condomínios você cuida?</label><select id="f-tam" name="pessoas"><option value="">Escolha</option><option>1 a 2 condomínios</option><option>3 a 5 condomínios</option><option>6 a 15 condomínios</option><option>Mais de 15 condomínios</option></select></div>
+      <div class="campo"><label for="f-sistema">O que usa hoje <small>(opcional)</small></label><input id="f-sistema" name="sistema" placeholder="Sistema, planilha ou caderno" maxlength="80" /></div>
+      <div class="isca" aria-hidden="true"><label for="f-site">Site</label><input id="f-site" name="site" tabindex="-1" autocomplete="off" /></div>
+      <p class="ficha-msg" id="ficha-msg" role="status" aria-live="polite"></p>
+      <button class="btn btn-acao btn-lg" type="submit" id="ficha-btn">Quero que me chamem</button>
+      <p class="ficha-aviso">Usamos seu contato só para essa conversa. <a href="/privacidade/">Aviso de privacidade</a>.</p>
+    </form>
+  </div>
+</section>
+
+<section class="secao" id="duvidas" aria-labelledby="duvidas-t">
+  <div class="wrap">
+    <div class="secao-cab"><h2 id="duvidas-t">Dúvidas.</h2></div>
+    <div class="duvidas"><details><summary>Substitui o sistema da administradora?</summary><p>Não. Boleto e contabilidade continuam com ela. O Minutei cuida do que você faz dentro do prédio: vistoria, demanda, manutenção e relatório.</p></details><details><summary>O morador precisa instalar algum aplicativo?</summary><p>Não. O jornal do mês é um documento que você envia por onde já fala com eles. Conselho e fornecedor usam um link, sem senha.</p></details><details><summary>Preciso cadastrar os moradores?</summary><p>Não. O sistema não pede a lista de moradores.</p></details><details><summary>Já posso contratar?</summary><p>Ainda não. Quem deixar o contato vê o sistema funcionando e é avisado primeiro quando abrir.</p></details><details><summary>As telas desta página são reais?</summary><p>São telas do próprio sistema, com empresa, nomes e valores de exemplo.</p></details></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/" aria-label="Minutei"><img src="/brand/minutei-logo-light.png" alt="Minutei" /></a>
+    <nav aria-label="Rodapé"><a href="/">CRM</a><a href="/contratos/">Contratos</a><a href="/sistema-para-sindicos/">Síndicos</a><a href="/sistema-para-clinicas/">Clínicas</a><a href="/sistema-para-arquitetos/">Arquitetos</a><a href="/sistema-para-veiculos/">Veículos</a><a href="/sistema-para-temporada/">Temporada</a><a href="/educacional/">Educacional</a><a href="/privacidade/">Privacidade</a><a href="mailto:contato@minutei.app.br">contato@minutei.app.br</a></nav>
+    <p>© 2026 Minutei</p>
+  </div>
+</footer>
+
+<script>
+  (function (b) { b.scrollLeft = b.querySelector('[aria-current]').offsetLeft - b.offsetLeft - 90; })(document.querySelector('.produtos .wrap'));
+  document.querySelectorAll('[data-evento]').forEach(function (a) {
+    a.addEventListener('click', function () { try { gtag('event', 'quero_ver', { posicao: a.dataset.evento, origem: 'sistema-sindicos' }); } catch (e) {} });
+  });
+  (function () {
+    var form = document.getElementById('ficha'), msg = document.getElementById('ficha-msg'), btn = document.getElementById('ficha-btn');
+    function erro(t, campo) { msg.textContent = t; msg.className = 'ficha-msg erro'; if (campo) campo.focus(); }
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var d = Object.fromEntries(new FormData(form).entries());
+      d.produto = 'Minutei Síndicos'; d.origem = 'sistema-sindicos';
+      if ((d.nome || '').trim().length < 2) return erro('Diga seu nome para a gente saber com quem falar.', form.nome);
+      var dig = (d.whatsapp || '').replace(/\D/g, '');
+      if (dig.length < 10 || dig.length > 13) return erro('Confira o WhatsApp: use DDD e número, como 11 99999-9999.', form.whatsapp);
+      btn.disabled = true; btn.textContent = 'Enviando…'; msg.textContent = ''; msg.className = 'ficha-msg';
+      try {
+        var r = await fetch('/api/interesse', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        var j = await r.json().catch(function () { return {}; });
+        if (!r.ok) throw new Error(j.error || 'Não conseguimos registrar agora. Tente de novo em instantes.');
+        try { gtag('event', 'generate_lead', { origem: 'sistema-sindicos' }); } catch (e) {}
+        try { fbq('track', 'Lead', { content_name: 'sistema-sindicos' }); } catch (e) {}
+        form.innerHTML = '<div class="ficha-ok" tabindex="-1"><h3></h3><p>A gente chama você no WhatsApp em até um dia útil para marcar a conversa.</p></div>';
+        form.querySelector('h3').textContent = 'Recebemos, ' + d.nome.trim().split(' ')[0] + '.';
+        form.querySelector('.ficha-ok').focus();
+      } catch (e) { btn.disabled = false; btn.textContent = 'Quero que me chamem'; erro(e.message); }
+    });
+  })();
+</script>
+</body>
+</html>

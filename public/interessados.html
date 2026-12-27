@@ -47,7 +47,7 @@
     var dig = String(i.whatsapp || '').replace(/\D/g, '');
     var wa = dig ? 'https://wa.me/' + (dig.length <= 11 ? '55' + dig : dig) : '';
     var quando = i.criadoEm ? new Date(i.criadoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '';
-    var meta = [i.imobiliaria, i.pessoas && ('equipe: ' + i.pessoas), i.sistema && ('usa: ' + i.sistema), i.email, quando].filter(Boolean).map(esc).join(' | ');
+    var meta = [i.produto, i.imobiliaria, i.pessoas && ('tamanho: ' + i.pessoas), i.sistema && ('usa: ' + i.sistema), i.email, quando].filter(Boolean).map(esc).join(' | ');
     return '<div class="item"><b>' + esc(i.nome) + ' <span class="meta">' + esc(i.whatsapp) + '</span></b>'
       + '<div class="acoes">' + (wa ? '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">Chamar no WhatsApp</a>' : '')
       + (i.email ? '<a class="btn sec" href="mailto:' + esc(i.email) + '">E-mail</a>' : '') + '</div>'
