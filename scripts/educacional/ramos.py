@@ -23,6 +23,10 @@ RAMOS = [
   {"area": "comercio", "slug": "comercio", "nome": "Comércio", "titulo": "Lojas, restaurantes e salões",
    "cor": "#4E7A1E", "icone": "/brand/ramos/minutei-comercio-icone.svg", "pagina": False,
    "frase": "Não sei montar a escala com duas folgas sem fechar a loja."},
+  # Cor provisória (a da demonstração, #B7E36A, não dá para ler em fundo branco).
+  {"area": "temporada", "slug": "temporada", "nome": "Temporada", "titulo": "Locação por temporada",
+   "cor": "#5E4BB0", "icone": "/brand/ramos/minutei-temporada-icone.svg", "pagina": False,
+   "frase": "A diária entra, mas não sei quanto sobra depois da plataforma e da limpeza."},
 ]
 
 # Página de Clínicas. O sistema para clínicas ainda não está à venda: a página
