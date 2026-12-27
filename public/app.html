@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
 <link href="https://fonts.cdnfonts.com/css/metropolis-2" rel="stylesheet">
 <style>
-  /* Paleta do Minutei CRM — mesma identidade nos dois produtos.
+  /* Paleta do Minutei Imob — mesma identidade nos dois produtos.
      Laranja é AÇÃO (botão primário, CTA); azul é FLUXO (navegação ativa,
      etapas, status). Trocar um pelo outro faz o produto parecer outra marca. */
   :root {
@@ -2234,7 +2234,7 @@ function planoUsageBanner() {
           <strong>${usados}/${limite} contratos usados este mês</strong>
           <span style="color:var(--muted);font-size:13px"> · plano ${t.plano === "gratis" ? "Grátis" : t.plano}</span>
         </div>
-        ${esgotado ? `<a class="btn secondary" href="/#planos" style="text-decoration:none;padding:9px 16px;border:1px solid var(--border);border-radius:9px;font-weight:600;font-size:13.5px">Fazer upgrade</a>` : ""}
+        ${esgotado ? `<a class="btn secondary" href="/contratos/#planos" style="text-decoration:none;padding:9px 16px;border:1px solid var(--border);border-radius:9px;font-weight:600;font-size:13.5px">Fazer upgrade</a>` : ""}
       </div>
       ${esgotado ? `<p style="color:var(--erro-text);font-size:13.5px;margin:10px 0 0">Você atingiu o limite do plano grátis. Faça upgrade pra continuar gerando contratos este mês.</p>` : ""}
     </div>
@@ -3025,7 +3025,7 @@ function renderAjudanteIA() {
         <div class="vazio-acao">
           <h2>Disponível nos planos pagos</h2>
           <p>No plano grátis você gera contratos normalmente; a análise de risco e a redação de cláusulas pela IA entram a partir do plano Autônomo.</p>
-          <a href="/#planos" class="primary" style="text-decoration:none;padding:11px 22px;border-radius:9px;font-weight:600;font-size:14px;background:var(--brand);color:#fff;display:inline-block">Ver planos</a>
+          <a href="/contratos/#planos" class="primary" style="text-decoration:none;padding:11px 22px;border-radius:9px;font-weight:600;font-size:14px;background:var(--brand);color:#fff;display:inline-block">Ver planos</a>
         </div>
       </div>
     `;

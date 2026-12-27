@@ -67,7 +67,7 @@ PRODUTOS = [
     ],
     "oferta": ["Planilha para Excel com sete abas", "Exemplos fictícios para apagar", "Manual em PDF"],
     "faq": [
-      ("A planilha manda mensagem ou avisa no celular?", "Não. Ela mostra os avisos quando você abre o arquivo. Para lembretes automáticos e equipe trabalhando junto, existe o Minutei CRM, que é outro produto."),
+      ("A planilha manda mensagem ou avisa no celular?", "Não. Ela mostra os avisos quando você abre o arquivo. Para lembretes automáticos e equipe trabalhando junto, existe o Minutei Imob, que é outro produto."),
       ("Preciso saber mexer em fórmulas?", "Não. Você preenche as colunas brancas. As colunas azuis fazem os cálculos e ficam como estão."),
       ("E os dados dos meus clientes?", "Ficam no seu computador. O manual recomenda anotar só o necessário, proteger o arquivo com senha e não compartilhar com quem não precisa."),
     ],

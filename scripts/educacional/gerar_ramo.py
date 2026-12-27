@@ -198,7 +198,7 @@ def pagina_ramo(r):
   <div class="wrap">
     <a href="/" aria-label="Minutei"><img src="/brand/minutei-logo-light.png" alt="Minutei" /></a>
     <nav aria-label="Rodapé">
-      <a href="/">Minutei CRM</a>
+      <a href="/imob/">Minutei Imob</a>
       <a href="/contratos/">Minutei Contratos</a>
       <a href="/educacional/">Educacional</a>
       <a href="/blog/">Blog</a>

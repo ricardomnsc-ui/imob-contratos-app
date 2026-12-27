@@ -366,7 +366,7 @@ app.get("/healthz", async (req, res) => {
 // gerador de contratos mora em /contratos/. A antiga /crm/ era a página de
 // pré-lançamento do CRM — hoje é o mesmo conteúdo da home, então redireciona
 // pra raiz e fica uma URL canônica só.
-app.get(["/crm", "/crm/"], (req, res) => res.redirect(301, "/"));
+app.get(["/crm", "/crm/"], (req, res) => res.redirect(301, "/imob/"));
 // /contratos sem barra: o express.static já redireciona para /contratos/.
 // (Uma rota aqui casaria também com /contratos/ — o Express ignora a barra
 // final por padrão — e viraria laço de redirecionamento.)
