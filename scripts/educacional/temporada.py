@@ -147,16 +147,20 @@ TEMPORADA = [
     "lead": "O valor que o hóspede paga não é o que fica com você. Saem a comissão da plataforma, a limpeza, os consertos, o condomínio e a internet. A planilha junta tudo e mostra a sobra do mês.",
     "hero_img": {"src": _img("planilha-temporada", "quadrada"), "w": 800, "h": 800, "alt": "Planilha de Controle de Locação por Temporada"},
     "blocos": [
-      {"tipo": "cards", "olho": "Por dentro", "titulo": "Onze abas prontas", "numerado": True,
-       "itens": [
-         ("Resumo", "A sobra do mês, a ocupação, o que falta receber, quanto guardar para impostos e os pontos que pedem atenção."),
+      {"tipo": "abas", "olho": "Por dentro", "titulo": "Onze abas prontas",
+       "intro": "Prints da planilha aberta no Excel, com os exemplos fictícios que vêm no arquivo.",
+       "prints": [
+         {"aba": "Resumo", "img": "temporada-resumo", "w": 1042, "h": 376, "m": (483, 172), "texto": "A sobra do mês, a ocupação, o que falta receber, quanto guardar para impostos e os pontos que pedem atenção."},
+         {"aba": "Calendário", "img": "temporada-calendario", "w": 880, "h": 210, "m": (552, 140), "texto": "O mês inteiro, imóvel por imóvel, com aviso quando duas reservas caem na mesma noite."},
+         {"aba": "Reservas", "img": "temporada-reservas", "w": 1432, "h": 316, "m": (402, 246), "texto": "Uma linha por reserva: noites, comissão, o que fica com você e o que falta receber."},
+         {"aba": "Comparar", "img": "temporada-comparar", "w": 1196, "h": 224, "m": (566, 144), "texto": "Os imóveis lado a lado: ocupação, diária média, sobra e sobra por noite."},
+       ],
+       "mais_titulo": "E mais sete abas",
+       "mais": [
          ("Agenda", "Chegadas, saídas, limpezas e contas dos próximos dias, em ordem de data."),
-         ("Calendário", "O mês inteiro, imóvel por imóvel, com aviso quando duas reservas caem na mesma noite."),
-         ("Reservas", "Uma linha por reserva: noites, comissão, o que fica com você e o que falta receber."),
          ("Limpezas", "Quem limpa, quanto custa, se já foi feita e o que a vistoria encontrou."),
          ("Despesas", "Consertos, enxoval e contas que variam. Uma despesa pode ser dividida entre os imóveis."),
          ("Imóveis", "O cadastro e os gastos que se repetem todo mês."),
-         ("Comparar", "Os imóveis lado a lado: ocupação, diária média, sobra e sobra por noite."),
          ("Meu ano", "Tudo somado mês a mês, com o que já está reservado para a frente."),
          ("Impostos", "Estima o Imposto de Renda e acompanha os dois limites da CBS e do IBS."),
          ("Ajustes", "Os canais, as porcentagens, as datas e a tabela do Imposto de Renda."),
@@ -359,17 +363,21 @@ TEMPORADA = [
     "lead": "O preço do anúncio é só o começo. Faltam ITBI, cartório, obra, móveis e reserva. Depois vêm a plataforma, a limpeza, o condomínio e a parcela do banco. A planilha junta tudo e mostra o que sobra em um ano fraco, em um médio e em um bom.",
     "hero_img": {"src": _img("planilha-temporada-compra", "quadrada"), "w": 800, "h": 800, "alt": "Planilha Vale a pena comprar para temporada?"},
     "blocos": [
-      {"tipo": "cards", "olho": "Por dentro", "titulo": "Dez abas prontas", "numerado": True,
-       "itens": [
-         ("Resumo", "O imóvel escolhido em três versões do ano e as perguntas que vêm antes da compra."),
+      {"tipo": "abas", "olho": "Por dentro", "titulo": "Dez abas prontas",
+       "intro": "Prints da planilha aberta no Excel, com os exemplos fictícios que vêm no arquivo.",
+       "prints": [
+         {"aba": "Resumo", "img": "comprar-resumo", "w": 1184, "h": 440, "m": (530, 236), "texto": "O imóvel escolhido em três versões do ano e as perguntas que vêm antes da compra."},
+         {"aba": "Comparar", "img": "comprar-comparar", "w": 1344, "h": 529, "m": (690, 346), "texto": "Até cinco imóveis lado a lado, do custo total ao placar."},
+         {"aba": "E se", "img": "comprar-ese", "w": 768, "h": 458, "m": (768, 262), "texto": "A sobra com mais ou menos noites e com outra diária, e qual mudança pesa mais."},
+         {"aba": "Placar", "img": "comprar-placar", "w": 1333, "h": 400, "m": (668, 320), "texto": "Duas perguntas de sim ou não e notas com peso."},
+       ],
+       "mais_titulo": "E mais seis abas",
+       "mais": [
          ("Imóveis", "Os seus números: preço, custos, noites, diárias, contas, financiamento e aluguel por mês."),
-         ("Comparar", "Até cinco imóveis lado a lado, do custo total ao placar."),
-         ("E se", "A sobra com mais ou menos noites e com outra diária, e qual mudança pesa mais."),
          ("Cinco anos", "O começo parado, os anos seguintes e uma troca de móveis."),
          ("Financiamento", "Ano a ano, o que é juro, o que paga a dívida e quanto falta."),
          ("Pesquisa", "Até 100 anúncios parecidos, com a média comparada à sua diária."),
          ("Papéis", "Vinte itens para conferir antes do sinal."),
-         ("Placar", "Duas perguntas de sim ou não e notas com peso."),
          ("Ajustes", "A parte dos impostos, os limites e a explicação das contas."),
        ]},
       {"tipo": "recebe", "titulo": "O que você recebe",
@@ -517,13 +525,17 @@ COMERCIO_NOVOS = [
     "lead": "Você anota o pedido, o próximo passo e a data. Ao abrir a planilha, a primeira aba já mostra quem chamar hoje, a começar por quem está mais perto de decidir.",
     "hero_img": {"src": _img("planilha-clientes", "quadrada"), "w": 800, "h": 800, "alt": "Planilha Nenhum Cliente Esquecido"},
     "blocos": [
-      {"tipo": "cards", "olho": "Por dentro", "titulo": "Oito abas prontas", "numerado": True,
-       "itens": [
-         ("Hoje", "Quem precisa de retorno, a começar por quem está mais perto de decidir. Embaixo, quem já comprou e está na hora de voltar."),
-         ("Clientes", "Uma linha por pedido, com etapa, próximo passo e data. Avisa o que está atrasado ou incompleto."),
-         ("Quadro", "Os pedidos em aberto em quatro colunas, com a soma de cada etapa. Ele se monta sozinho."),
+      {"tipo": "abas", "olho": "Por dentro", "titulo": "Oito abas prontas",
+       "intro": "Prints da planilha aberta no Excel, com os exemplos fictícios que vêm no arquivo.",
+       "prints": [
+         {"aba": "Hoje", "img": "clientes-hoje", "w": 869, "h": 344, "m": (333, 130), "texto": "Quem precisa de retorno, a começar por quem está mais perto de decidir. Embaixo, quem já comprou e está na hora de voltar."},
+         {"aba": "Clientes", "img": "clientes-clientes", "w": 1330, "h": 262, "m": (480, 192), "texto": "Uma linha por pedido, com etapa, próximo passo e data. Avisa o que está atrasado ou incompleto."},
+         {"aba": "Quadro", "img": "clientes-quadro", "w": 740, "h": 320, "m": (552, 252), "texto": "Os pedidos em aberto em quatro colunas, com a soma de cada etapa. Ele se monta sozinho."},
+         {"aba": "Números", "img": "clientes-numeros", "w": 1048, "h": 384, "m": (466, 166), "texto": "Pedidos, propostas e vendas por mês, por origem, por pessoa da equipe e por motivo do não."},
+       ],
+       "mais_titulo": "E mais quatro abas",
+       "mais": [
          ("Compras", "Quem comprou, o quê e quando chamar de novo, e quem aceitou receber aviso."),
-         ("Números", "Pedidos, propostas e vendas por mês, por origem, por pessoa da equipe e por motivo do não."),
          ("Mensagens", "Dez mensagens que já saem com o nome, o pedido e o valor do cliente escolhido."),
          ("Quanto vale", "O valor de cada contato, o custo do desconto e o ganho de voltar no prazo."),
          ("Ajustes", "O nome do negócio, a data em uso e as listas. Comece por aqui."),
