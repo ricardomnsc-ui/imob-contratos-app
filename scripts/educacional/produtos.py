@@ -10,6 +10,63 @@
 GARANTIA_7 = "7 dias de garantia. Se não servir, peça o reembolso pela própria Hotmart nesse prazo."
 
 PRODUTOS = [
+  # ------------------------------------------------------- KIT PLANILHAS
+  {
+    "slug": "kit-planilhas-do-corretor",
+    "nome": "Kit Planilhas do Corretor",
+    "curto": "Kit Planilhas do Corretor",
+    "tipo": "Kit com 4 planilhas para Excel",
+    "status": "venda",
+    "preco": "R$ 67",
+    "checkout": "https://pay.hotmart.com/T109255797X?checkoutMode=10",
+    "hotmart": "https://go.hotmart.com/T109255797X?dp=1",
+    "card": {"img": "/img/educacional/kit-planilhas.webp", "forma": "quadrada"},
+    "resumo": "As quatro planilhas do corretor juntas: clientes, comissão, meta do ano e aluguéis. Cada uma com o seu manual.",
+    "descricao": "Kit com quatro planilhas para Excel para o corretor: CRM, Financeira, Meta e VGV 2027 e Carteira de Locação, cada uma com manual. R$ 67, pagamento único.",
+    "h1": "Clientes, comissão, meta e aluguéis. <em>Quatro planilhas, um kit.</em>",
+    "lead": "As quatro planilhas da Minutei para o corretor, cada uma com o seu manual em PDF e exemplos fictícios. E uma folha que diz por onde começar.",
+    "hero_img": {"src": "/img/educacional/kit-planilhas.webp", "w": 800, "h": 800, "alt": "Capa do Kit Planilhas do Corretor com as quatro planilhas"},
+    "blocos": [
+      {"tipo": "recebe", "titulo": "O que vem no kit",
+       "img": {"src": "/img/educacional/kit-planilhas.webp", "w": 800, "h": 800, "alt": ""},
+       "itens": [
+         ("Planilha CRM do Corretor", "Todo dia, mostra quais clientes chamar e por quê, e combina clientes e imóveis."),
+         ("Planilha Financeira do Corretor", "Mostra quanto da comissão está livre para usar, depois dos gastos do trabalho, dos impostos e da reserva."),
+         ("Planilha Meta e VGV 2027", "Mostra quantas vendas pagam o seu ano, a meta de VGV e quantos contatos fazer por semana."),
+         ("Planilha Carteira de Locação", "Contratos de aluguel, cobrança do mês, repasse aos proprietários e avisos de reajuste."),
+         ("Quatro manuais e a folha Comece por aqui", "Um manual em PDF para cada planilha. A folha diz a ordem para começar e quando abrir cada uma."),
+       ]},
+      {"tipo": "linha", "olho": "Por onde começar", "titulo": "Uma ordem para não travar no primeiro dia",
+       "itens": [
+         ("Financeira", "Na aba Planejar, anote as contas fixas. Assim você sabe quanto precisa receber por mês."),
+         ("Meta e VGV", "Na aba Meta, preencha as células laranja. Ela mostra quantas vendas e quantos contatos isso pede."),
+         ("CRM", "Cadastre os clientes que estão em conversa. A partir daí, ela diz quem chamar a cada dia."),
+         ("Locação", "Se você administra aluguéis, lance os contratos. Se não, ela fica para quando precisar."),
+       ]},
+      {"tipo": "paginas", "titulo": "A folha que vem junto",
+       "itens": [("/img/educacional/p/kit-planilhas/comece-1.webp", "O que tem no kit e a ordem para começar"),
+                 ("/img/educacional/p/kit-planilhas/comece-2.webp", "Quando abrir cada planilha e o que é bom saber")]},
+      {"tipo": "conta", "olho": "O preço", "titulo": "As quatro juntas custam menos",
+       "intro": "Estes são os preços de cada planilha vendida sozinha na Minutei.",
+       "linhas": [("Planilha CRM do Corretor", "R$ 27", ""), ("Planilha Financeira do Corretor", "R$ 27", ""),
+                  ("Planilha Meta e VGV 2027", "R$ 27", ""), ("Planilha Carteira de Locação", "R$ 19", ""),
+                  ("Separadas", "R$ 100", "menos"), ("No kit", "R$ 67", "total")],
+       "notas": ["Os arquivos são os mesmos das planilhas vendidas sozinhas.",
+                 "Se você já comprou uma delas, veja se vale levar só as que faltam."]},
+      {"tipo": "quem",
+       "sim": ["Corretor que trabalha sozinho, recebe por comissão e hoje guarda clientes e contas no WhatsApp, no caderno ou em planilhas soltas.",
+               "Quem quer organizar o ano inteiro de uma vez: clientes, dinheiro, meta e aluguéis."],
+       "nao": ["Imobiliária que precisa de várias pessoas mexendo nos mesmos dados ao mesmo tempo.",
+               "Quem procura um programa que calcule impostos, se conecte ao banco ou mande aviso no celular. As planilhas não fazem isso."]},
+    ],
+    "oferta": ["Planilha CRM do Corretor", "Planilha Financeira do Corretor", "Planilha Meta e VGV 2027", "Planilha Carteira de Locação", "Quatro manuais em PDF e a folha Comece por aqui"],
+    "faq": [
+      ("Uma planilha puxa os dados da outra?", "Não. São quatro arquivos separados. Cada um funciona sozinho."),
+      ("Preciso do Excel?", "Sim. As planilhas foram feitas para o Excel. Em outros programas, algumas fórmulas e cores podem não funcionar."),
+      ("Recebo um arquivo só?", "Não. São nove arquivos: as quatro planilhas, os quatro manuais e a folha Comece por aqui. Os de cada planilha começam com o mesmo número."),
+    ],
+  },
+
   # ------------------------------------------------------------ PLANILHA CRM
   {
     "slug": "planilha-crm",
