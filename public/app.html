@@ -996,7 +996,7 @@ function renderAuth() {
           <div class="field"><label>Senha *</label><input name="password" type="password" required minlength="8" placeholder="mínimo 8 caracteres" /></div>
           <div class="error-msg" id="authError"></div>
           <button type="submit" class="primary" style="width:100%">${plano ? "Criar conta e ir para pagamento" : (isSignup ? "Criar conta" : "Entrar")}</button>
-          ${isSignup && !plano ? `<p class="auth-trust">✓ Sem cartão de crédito&nbsp;&nbsp;·&nbsp;&nbsp;✓ 1 contrato grátis por mês</p>` : ""}
+          ${isSignup && !plano ? `<p class="auth-trust">✓ Sem cartão de crédito&nbsp;&nbsp;·&nbsp;&nbsp;✓ 60 dias com tudo liberado</p>` : ""}
         </form>
         <div class="auth-switch">
           ${isSignup
@@ -2223,6 +2223,15 @@ function ligarBannerPagamento() {
 
 function planoUsageBanner() {
   const t = state.tenant;
+  if (t && t.emTeste && t.testeAte) {
+    const fim = new Date(t.testeAte);
+    const dias = Math.max(1, Math.ceil((fim - new Date()) / 86400000));
+    return `
+    <div class="card plano-uso" id="planoUsageBanner">
+      <strong>Teste grátis até ${fim.toLocaleDateString("pt-BR")}</strong>
+      <span style="color:var(--muted);font-size:13px"> · ${dias === 1 ? "falta 1 dia" : `faltam ${dias} dias`}, com tudo liberado. Depois, a conta fica no plano Grátis, sem cobrança.</span>
+    </div>`;
+  }
   if (!t || t.limiteContratosPorMes == null) return "";
   const usados = t.usoContratosNoMes || 0;
   const limite = t.limiteContratosPorMes;
@@ -3500,11 +3509,13 @@ async function renderConta() {
       <div class="conta-atual">
         <div class="conta-plano">
           <span class="conta-nome">${escapeHtml(d.planoNome)}</span>
-          ${st ? `<span class="conta-status ${st.classe}">${st.texto}</span>` : `<span class="conta-status neutro">Sem assinatura</span>`}
+          ${st ? `<span class="conta-status ${st.classe}">${st.texto}</span>` : `<span class="conta-status neutro">${d.testeAte ? "Em teste" : "Sem assinatura"}</span>`}
         </div>
         <div class="conta-linha"><span>Contratos</span><strong>${usoTxt}</strong></div>
         <div class="conta-linha"><span>Uso de IA</span><strong>${d.usoIaNoMes} de ${d.limiteIaPorMes} neste mês</strong></div>
         ${a && a.valor ? `<div class="conta-linha"><span>Valor</span><strong>${fmtPreco({ ...a.valor, intervalo: a.ciclo })}</strong></div>` : ""}
+        ${d.testeAte ? `<div class="conta-linha"><span>Teste grátis até</span><strong>${new Date(d.testeAte).toLocaleDateString("pt-BR")}</strong></div>
+        <p class="hint" style="margin:6px 0 0">Nada é cobrado no fim: a conta passa para o plano Grátis e os seus contratos continuam salvos. Se assinar antes, a cobrança começa no dia da assinatura.</p>` : ""}
         ${linhaVenc}
         ${linhaAvista}
       </div>

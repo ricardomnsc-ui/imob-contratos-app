@@ -14,7 +14,7 @@ const { gerarContrato, extrairTextoDocx, checklistEmTexto, rubricasDoSalvo } = r
 const { docxParaHtml } = require("./lib/previa");
 const { convertDocxToPdf } = require("./lib/pdf");
 const store = require("./lib/store");
-const { PLANOS, limitesDoPlano, precoDoPlano, mesAtual, contratosUsadosNoMes, LIMITE_IA_MENSAL, iaUsadaNoMes, planoEfetivo, DIAS_TOLERANCIA_ATRASO, acessoAvulsoVigente, estenderAcesso, MESES_PLANO_ANUAL, PERIODOS_AVISTA, periodoAvista, precoAvistaCentavos } = require("./lib/planos");
+const { PLANOS, limitesDoPlano, precoDoPlano, mesAtual, contratosUsadosNoMes, LIMITE_IA_MENSAL, iaUsadaNoMes, planoEfetivo, emTeste, fimDoTeste, DIAS_TOLERANCIA_ATRASO, acessoAvulsoVigente, estenderAcesso, MESES_PLANO_ANUAL, PERIODOS_AVISTA, periodoAvista, precoAvistaCentavos } = require("./lib/planos");
 const stripe = require("./lib/stripe");
 const ai = require("./lib/ai");
 // `mailer` e nao `email`: varias rotas desestruturam `const { email } = req.body`,
@@ -455,7 +455,7 @@ app.post("/api/auth/signup", authLimiter, async (req, res) => {
       nome: imobiliariaNome,
       creci: "", cnpj: "", email: emailNorm, endereco: "",
       cidade: "", foroPadrao: "", corPrimaria: "0D1B2A", logoPath: null,
-      plano: "gratis", usoMensal: {}, usoIaMensal: {},
+      plano: "gratis", testeAte: fimDoTeste(), usoMensal: {}, usoIaMensal: {},
     });
 
     const userId = nanoid(10);
@@ -669,7 +669,11 @@ app.get("/api/tenant", requireAuth, async (req, res) => {
 
   const corpo = {
     ...tenant,
-    plano: tenant.plano || "gratis",
+    // O que vale agora, e não a cópia do Stripe: com o campo cru, a tela
+    // trancava a IA e os visuais de quem está no teste ou pagou à vista.
+    // O contratado segue em `planoContratado`.
+    plano: planoEfetivo(tenant),
+    emTeste: emTeste(tenant),
     usoContratosNoMes: contratosUsadosNoMes(tenant),
     limiteContratosPorMes: limites.contratosPorMes === Infinity ? null : limites.contratosPorMes,
     usoIaNoMes: iaUsadaNoMes(tenant),
@@ -692,7 +696,7 @@ app.get("/api/tenant", requireAuth, async (req, res) => {
     // que a conta entrou em atraso. Ele precisa da marca da imobiliária, que
     // vai no documento — não da vida financeira dela.
     for (const campo of ["stripeCustomerId", "stripeSubscriptionId", "assinaturaStatus",
-      "assinaturaAtrasadaDesde", "assinaturaVerificadaEm", "acessoAvulso", "usoMensal", "usoIaMensal",
+      "assinaturaAtrasadaDesde", "assinaturaVerificadaEm", "acessoAvulso", "testeAte", "emTeste", "usoMensal", "usoIaMensal",
       // Conta que recebe a comissão. O contrato gerado mostra esses dados — e
       // é o servidor que os coloca lá, então o corretor não precisa deles no
       // navegador pra trabalhar.
@@ -757,7 +761,7 @@ app.post("/api/tenant", requireAuth, upload.single("logo"), async (req, res) => 
   branding.usoIaMensal = existing.usoIaMensal || {};
 
   await store.setTenant(req.user.tenantId, branding);
-  res.json(branding);
+  res.json({ ...branding, plano: planoEfetivo(branding), planoContratado: branding.plano, emTeste: emTeste(branding), ehDono: true });
 });
 
 // ================= BILLING (Stripe) =================
@@ -830,7 +834,9 @@ app.get("/api/billing/assinatura", requireAuth, async (req, res) => {
     planos.push({
       id,
       nome: p.nome,
-      atual: id === planoAtual,
+      // No teste nenhum plano é "o atual": senão o cartão do Imobiliária
+      // esconderia o botão de assinar justamente de quem está testando.
+      atual: id === planoAtual && !emTeste(tenant),
       contratosPorMes: p.contratosPorMes === Infinity ? null : p.contratosPorMes,
       maxUsuarios: p.maxUsuarios === Infinity ? null : p.maxUsuarios,
       mensal: await precoStripe(p.stripePriceId),
@@ -883,6 +889,7 @@ app.get("/api/billing/assinatura", requireAuth, async (req, res) => {
     limiteIaPorMes: LIMITE_IA_MENSAL,
     ehDono: req.user.role === "owner",
     pagamentoDisponivel: !!stripe,
+    testeAte: emTeste(tenant) ? tenant.testeAte : null,
     assinatura,
     // Período pago à vista, quando houver. É o que a tela usa pra mostrar até
     // quando vale e pra avisar que isso NÃO renova sozinho.
