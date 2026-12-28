@@ -30,7 +30,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png?v=2" />
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=2" />
 <link rel="preload" href="/brand/fonts/Metropolis-ExtraBold.woff" as="font" type="font/woff" crossorigin />
-<link rel="stylesheet" href="/educacional/produto.css?v=1" />
+<link rel="stylesheet" href="/educacional/produto.css?v=2" />
 </head>
 <body>
 
@@ -100,6 +100,23 @@
       try { gtag('event', 'begin_checkout', { item_name: a.dataset.produto, origem: 'pagina-produto' }); } catch (e) {}
     });
   });
+  // Vídeo sem som toca sozinho só enquanto aparece na tela (e nunca para quem pediu menos movimento).
+  var vids = document.querySelectorAll('video[data-auto]');
+  if (vids.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (v.paused && !v.dataset.parado) { v.preload = 'auto'; v.play().catch(function () {}); } }
+        else if (!v.paused) { v.dataset.saiu = '1'; v.pause(); }
+      });
+    }, { threshold: 0.5 });
+    vids.forEach(function (v) {
+      // Se a pessoa pausou com o vídeo na tela, ele não volta a tocar sozinho.
+      v.addEventListener('pause', function () { if (v.dataset.saiu) { delete v.dataset.saiu; } else { v.dataset.parado = '1'; } });
+      v.addEventListener('play', function () { delete v.dataset.parado; });
+      io.observe(v);
+    });
+  }
   document.querySelectorAll('[data-avise]').forEach(function (a) {
     a.addEventListener('click', function () {
       try { gtag('event', 'generate_lead', { item_name: a.dataset.avise, origem: 'pagina-produto' }); } catch (e) {}

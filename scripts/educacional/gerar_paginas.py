@@ -132,6 +132,35 @@ def b_papel(b):
             f'<div class="papel" aria-label="Trecho do contrato de venda"><h3>{E(t)}</h3>{corpo}</div></div>')
 
 
+def b_abas(b):
+    """Prints reais das abas numa faixa que se arrasta de lado; as abas sem print viram uma lista curta."""
+    figs = ""
+    for a in b["prints"]:
+        src = f"/img/educacional/abas/{a['img']}.webp"
+        mob = ""
+        if a.get("m"):  # recorte mais fechado, legível na tela do celular
+            mw, mh = a["m"]
+            mob = f'<source media="(max-width: 600px)" srcset="/img/educacional/abas/{a["img"]}-m.webp" width="{mw}" height="{mh}" />'
+        largura = min(1100, round(330 * a["w"] / a["h"]))  # no computador, prints largos e baixos ganham mais espaço
+        figs += (f'<figure style="--w:{largura}px"><a href="{src}" target="_blank" rel="noopener" aria-label="Abrir o print da aba {E(a["aba"])} em tamanho grande">'
+                 f'<picture>{mob}<img src="{src}" width="{a["w"]}" height="{a["h"]}" alt="Print da aba {E(a["aba"])} da planilha no Excel, com dados fictícios" loading="lazy" /></picture></a>'
+                 f'<figcaption><b>{E(a["aba"])}</b> {E(a["texto"])}</figcaption></figure>')
+    mais = ""
+    if b.get("mais"):
+        lis = "".join(f"<li><b>{E(t)}</b> {E(d)}</li>" for t, d in b["mais"])
+        mais = f'<div class="abas-mais"><h3>{E(b["mais_titulo"])}</h3><ul>{lis}</ul></div>'
+    return (cab(b) + f'<div class="abas-faixa" tabindex="0" aria-label="Prints das abas. Arraste para o lado para ver todas.">{figs}</div>'
+            f'<p class="abas-dica">Arraste para o lado para ver as outras abas. Toque num print para ver em tamanho grande.</p>{mais}')
+
+
+def b_video(b, p):
+    v = b["src"]
+    lis = "".join(f"<li>{E(x)}</li>" for x in b["itens"])
+    return (f'<div class="video-grade"><div class="video-caixa"><video src="/video/educacional/{v}.mp4" poster="/video/educacional/{v}.jpg" '
+            f'width="540" height="960" muted playsinline loop controls preload="none" data-auto aria-label="{E(b["alt"])}"></video></div>'
+            f'<div>{cab(b)}<ul class="checks">{lis}</ul><div class="video-acao">{botao(p)}</div></div></div>')
+
+
 def cab(b, so_titulo=False):
     o = f'<span class="olho">{E(b["olho"])}</span>' if b.get("olho") else ""
     intro = "" if so_titulo or not b.get("intro") else f'<p class="lead">{E(b["intro"])}</p>'
@@ -139,7 +168,9 @@ def cab(b, so_titulo=False):
 
 
 BLOCOS = {"cards": b_cards, "texto": b_texto, "conta": b_conta, "recebe": b_recebe, "quem": b_quem, "linha": b_linha,
-          "chips": b_chips, "paginas": b_paginas, "partes": b_partes, "alerta": b_alerta, "par": b_par, "casos": b_casos, "papel": b_papel}
+          "chips": b_chips, "paginas": b_paginas, "partes": b_partes, "alerta": b_alerta, "par": b_par, "casos": b_casos, "papel": b_papel,
+          "abas": b_abas}
+COM_PRODUTO = {"video": b_video}  # blocos que precisam do produto (botão de compra)
 
 
 # ------------------------------------------------------------------ partes fixas
@@ -227,7 +258,8 @@ def pagina(p):
     fundo = False
     for b in p["blocos"]:
         extra = " catalogo" if fundo else ""
-        blocos += f'<section class="secao{extra} b-{b["tipo"]}"><div class="wrap">{BLOCOS[b["tipo"]](b)}</div></section>\n'
+        corpo = COM_PRODUTO[b["tipo"]](b, p) if b["tipo"] in COM_PRODUTO else BLOCOS[b["tipo"]](b)
+        blocos += f'<section class="secao{extra} b-{b["tipo"]}"><div class="wrap">{corpo}</div></section>\n'
         fundo = not fundo
     aviso = f'<p class="aviso-final">{E(p["aviso"])}</p>' if p.get("aviso") else ""
     topo_btn = botao(p, grande=False, texto=(f"Comprar · {p['preco']}" if p["status"] == "venda" else "Avise-me"))
@@ -263,7 +295,7 @@ def pagina(p):
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png?v=2" />
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=2" />
 <link rel="preload" href="/brand/fonts/Metropolis-ExtraBold.woff" as="font" type="font/woff" crossorigin />
-<link rel="stylesheet" href="/educacional/produto.css?v=1" />
+<link rel="stylesheet" href="/educacional/produto.css?v=2" />
 </head>
 <body>
 
@@ -326,6 +358,23 @@ def pagina(p):
       try {{ gtag('event', 'begin_checkout', {{ item_name: a.dataset.produto, origem: 'pagina-produto' }}); }} catch (e) {{}}
     }});
   }});
+  // Vídeo sem som toca sozinho só enquanto aparece na tela (e nunca para quem pediu menos movimento).
+  var vids = document.querySelectorAll('video[data-auto]');
+  if (vids.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {{
+    var io = new IntersectionObserver(function (es) {{
+      es.forEach(function (e) {{
+        var v = e.target;
+        if (e.isIntersecting) {{ if (v.paused && !v.dataset.parado) {{ v.preload = 'auto'; v.play().catch(function () {{}}); }} }}
+        else if (!v.paused) {{ v.dataset.saiu = '1'; v.pause(); }}
+      }});
+    }}, {{ threshold: 0.5 }});
+    vids.forEach(function (v) {{
+      // Se a pessoa pausou com o vídeo na tela, ele não volta a tocar sozinho.
+      v.addEventListener('pause', function () {{ if (v.dataset.saiu) {{ delete v.dataset.saiu; }} else {{ v.dataset.parado = '1'; }} }});
+      v.addEventListener('play', function () {{ delete v.dataset.parado; }});
+      io.observe(v);
+    }});
+  }}
   document.querySelectorAll('[data-avise]').forEach(function (a) {{
     a.addEventListener('click', function () {{
       try {{ gtag('event', 'generate_lead', {{ item_name: a.dataset.avise, origem: 'pagina-produto' }}); }} catch (e) {{}}

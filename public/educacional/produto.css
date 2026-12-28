@@ -239,3 +239,37 @@ figure { margin: 0; }
 .mini h3 { font-size: 16px; line-height: 1.3; }
 .mini-preco { margin-top: auto; font-weight: 800; color: var(--ink); }
 .ver-todos { margin-top: 32px; }
+
+/* ---------- Prints das abas (faixa que se arrasta de lado) ---------- */
+.abas-faixa { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; margin: 0 -4px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.abas-faixa figure { flex: 0 0 min(var(--w, 620px), 86%); scroll-snap-align: start; display: flex; flex-direction: column; gap: 14px; }
+.abas-faixa a { display: block; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: var(--sombra); }
+.abas-faixa img { width: 100%; height: auto; }
+.abas-faixa figcaption { font-size: 15.5px; color: var(--muted); max-width: 52ch; }
+.abas-faixa figcaption b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 2px; }
+.abas-dica { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.abas-mais { margin-top: 40px; max-width: 760px; }
+.abas-mais h3 { font-size: 19px; margin-bottom: 12px; }
+.abas-mais ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+.abas-mais li { font-size: 15.5px; color: var(--muted); padding-left: 18px; position: relative; }
+.abas-mais li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--acao); }
+.abas-mais li b { color: var(--ink); }
+
+/* ---------- Vídeo do produto ---------- */
+.video-grade { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 64px; align-items: center; }
+.video-caixa video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 18px; background: var(--ink); box-shadow: var(--sombra); display: block; }
+.video-grade .secao-cab { margin-bottom: 24px; }
+.video-acao { margin-top: 28px; }
+@media (max-width: 900px) {
+  .video-grade { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .video-caixa { max-width: 250px; margin: 0 auto; }
+}
+
+/* Valores da conta não quebram no meio ("R$" sozinho numa linha). */
+.conta b { white-space: nowrap; }
+.conta span { min-width: 0; }
+.abas-faixa picture { display: block; }
+@media (max-width: 600px) {
+  .abas-faixa { gap: 14px; }
+  .abas-faixa figure { flex-basis: 90%; }
+}
