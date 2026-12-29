@@ -273,3 +273,11 @@ figure { margin: 0; }
   .abas-faixa { gap: 14px; }
   .abas-faixa figure { flex-basis: 90%; }
 }
+
+/* prints das planilhas (29/12/2026) */
+.lista-faz { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; max-width: 980px; }
+.prints { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.prints figure { margin: 0; }
+.prints img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 16px 36px -18px rgba(10,22,40,.55), 0 0 0 1px var(--line); }
+.prints figcaption { font-size: 14.5px; margin-top: 10px; color: var(--ink-2); font-weight: 600; }
+@media (max-width: 720px) { .lista-faz, .prints { grid-template-columns: 1fr; } }

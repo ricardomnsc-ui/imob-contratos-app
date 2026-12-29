@@ -27,6 +27,13 @@ RAMOS = [
   {"area": "temporada", "slug": "temporada", "nome": "Temporada", "titulo": "Locação por temporada",
    "cor": "#5E4BB0", "icone": "/brand/ramos/minutei-temporada-icone.svg", "pagina": False,
    "frase": "A diária entra, mas não sei quanto sobra depois da plataforma e da limpeza."},
+  # Cores e ícones provisórios (29/12/2026), ainda sem aprovação.
+  {"area": "pessoal", "slug": "casa-e-familia", "nome": "Casa e família", "titulo": "Casa e família",
+   "cor": "#C2410C", "icone": "/brand/ramos/minutei-pessoal-icone.svg", "pagina": False,
+   "frase": "O dinheiro entra e some, e eu não sei para onde foi."},
+  {"area": "condominio", "slug": "condominios", "nome": "Condomínios", "titulo": "Condomínios e síndicos",
+   "cor": "#475569", "icone": "/brand/ramos/minutei-condominios-icone.svg", "pagina": False,
+   "frase": "A portaria 24 horas com quatro pessoas deixa um turno vazio."},
 ]
 
 # Página de Clínicas. O sistema para clínicas ainda não está à venda: a página

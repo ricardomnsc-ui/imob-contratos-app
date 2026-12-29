@@ -167,7 +167,18 @@ def cab(b, so_titulo=False):
     return f'<div class="secao-cab">{o}<h2>{E(b["titulo"])}</h2>{intro}</div>'
 
 
-BLOCOS = {"cards": b_cards, "texto": b_texto, "conta": b_conta, "recebe": b_recebe, "quem": b_quem, "linha": b_linha,
+def b_prints(b):
+    itens = "".join(f'<figure><img src="{s}" width="{w}" height="{h}" alt="Imagem da planilha: {E(l)}" loading="lazy" /><figcaption>{E(l)}</figcaption></figure>'
+                    for s, w, h, l in b["itens"])
+    return cab(b) + f'<div class="prints">{itens}</div>'
+
+
+def b_recebe_lista(b):
+    lis = "".join(f"<li><b>{E(t)}</b>" + (f" {E(d)}" if d else "") + "</li>" for t, d in b["itens"])
+    return cab(b) + f'<ul class="checks lista-faz">{lis}</ul>'
+
+
+BLOCOS = {"prints": b_prints, "recebe_lista": b_recebe_lista, "cards": b_cards, "texto": b_texto, "conta": b_conta, "recebe": b_recebe, "quem": b_quem, "linha": b_linha,
           "chips": b_chips, "paginas": b_paginas, "partes": b_partes, "alerta": b_alerta, "par": b_par, "casos": b_casos, "papel": b_papel,
           "abas": b_abas}
 COM_PRODUTO = {"video": b_video}  # blocos que precisam do produto (botão de compra)
@@ -402,11 +413,12 @@ def tabela_links():
         linhas += (f'<tr><td>{E(p["nome"])}</td><td data-r="Situação"><span class="selo {cls}">{rot}</span></td>'
                    f'<td data-r="Preço" class="tl-preco">{E(preco)}</td>'
                    f'<td data-r="Página"><a href="/educacional/{p["slug"]}/">Ver a página</a></td><td data-r="Pagamento">{pag}</td></tr>\n')
-    linhas += (f'<tr><td>{E(KIT_LOCACAO["nome"])}</td><td data-r="Situação"><span class="selo selo-preparo">Em preparo</span></td>'
-               '<td data-r="Preço" class="tl-preco">—</td><td data-r="Página"><span class="sem">Em breve</span></td>'
-               '<td data-r="Pagamento"><span class="sem">Ainda não está à venda</span></td></tr>\n')
     return ('<div style="overflow-x:auto"><table class="tabela-links"><thead><tr><th>Material</th><th>Situação</th><th>Preço</th>'
             f'<th>Página de vendas</th><th>Pagamento</th></tr></thead><tbody>\n{linhas}</tbody></table></div>\n')
+
+
+def e_planilha(p):
+    return p["nome"].startswith("Planilha") or p.get("tipo", "").startswith("Planilha")
 
 
 def card_vitrine(p):
@@ -414,7 +426,7 @@ def card_vitrine(p):
     forma = " retrato" if c["forma"] == "retrato" else ""
     w, h = (c.get("w", 800), c.get("h", 800))
     cls, rot = SELO[p["status"]]
-    tipo = "planilha" if p["nome"].startswith("Planilha") else "book"
+    tipo = "planilha" if e_planilha(p) else "book"
     tags = ("venda" if p["status"] == "venda" else "breve") + f" {tipo} {p.get('area', 'imob')}"
     if p["status"] == "venda":
         pe = (f'<span class="preco">{p["preco"]}<small>pagamento único</small></span>'
@@ -439,9 +451,9 @@ def bloco_ramos():
     cards = ""
     for r in RAMOS:
         ps = [p for p in PRODUTOS if p.get("area", "imob") == r["area"]]
-        n_pl = sum(1 for p in ps if p["nome"].startswith("Planilha"))
-        n_kit = sum(1 for p in ps if p["nome"].startswith("Kit")) + (1 if r["area"] == "imob" else 0)  # + Kit Carteira de Locação
-        n_bk = len(ps) - n_pl - (n_kit - (1 if r["area"] == "imob" else 0))
+        n_pl = sum(1 for p in ps if e_planilha(p))
+        n_kit = sum(1 for p in ps if p["nome"].startswith("Kit"))
+        n_bk = len(ps) - n_pl - n_kit
         pl = lambda n, s, p: f"{n} {s if n == 1 else p}"
         conta = " · ".join(x for x in (pl(n_pl, "planilha", "planilhas") if n_pl else "", pl(n_bk, "book", "books") if n_bk else "",
                                         pl(n_kit, "kit", "kits") if n_kit else "") if x)

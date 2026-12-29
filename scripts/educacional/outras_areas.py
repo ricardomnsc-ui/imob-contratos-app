@@ -12,6 +12,8 @@ AREAS = {
   "carros": "Lojas de carros",
   "comercio": "Lojas, restaurantes e salões",
   "temporada": "Locação por temporada",
+  "pessoal": "Casa e família",
+  "condominio": "Condomínios e síndicos",
 }
 
 _FAQ_REGRAS = ("E se as regras mudarem?", "O material é a edição de dezembro de 2026 e mostra quais pontos ainda podem mudar, para você acompanhar.")
@@ -494,3 +496,7 @@ OUTRAS_AREAS = [
 from temporada import TEMPORADA, COMERCIO_NOVOS  # noqa: E402
 
 OUTRAS_AREAS += COMERCIO_NOVOS + TEMPORADA
+
+# Os 14 que já estavam na Hotmart sem página (29/12/2026).
+from novos_2912 import NOVOS  # noqa: E402
+OUTRAS_AREAS += NOVOS
