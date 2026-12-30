@@ -131,6 +131,7 @@ PRODUTOS = [
     ],
     "oferta": ["Planilha para Excel com sete abas", "Exemplos fictícios para apagar", "Manual em PDF"],
     "faq": [
+      ("Funciona no Google Planilhas ou no celular?", "A planilha foi feita e conferida no Excel do computador. Ela não foi testada no Google Planilhas nem no app do celular. Para preencher, use o Excel no computador."),
       ("A planilha manda mensagem ou avisa no celular?", "Não. Ela mostra os avisos quando você abre o arquivo. Para lembretes automáticos e equipe trabalhando junto, existe o Minutei Imob, que é outro produto."),
       ("Preciso saber mexer em fórmulas?", "Não. Você preenche as colunas brancas. As colunas azuis fazem os cálculos e ficam como estão."),
       ("E os dados dos meus clientes?", "Ficam no seu computador. O manual recomenda anotar só o necessário, proteger o arquivo com senha e não compartilhar com quem não precisa."),
@@ -194,6 +195,7 @@ PRODUTOS = [
     ],
     "oferta": ["Planilha para Excel com oito abas", "Exemplos fictícios para apagar", "Manual em PDF"],
     "faq": [
+      ("Funciona no Google Planilhas ou no celular?", "A planilha foi feita e conferida no Excel do computador. Ela não foi testada no Google Planilhas nem no app do celular. Para preencher, use o Excel no computador."),
       ("A planilha calcula o meu imposto?", "Não. Ela separa uma porcentagem que você define com o seu contador. O cálculo do imposto devido continua com ele."),
       ("Ela puxa os dados do banco?", "Não. Você lança os recebimentos e os gastos. Um gasto só entra na conta do mês depois que você preenche a data em que foi pago."),
       ("Serve para imobiliária?", "Não é o foco. Ela foi feita para a vida financeira de um corretor, não para o caixa de uma empresa ou de uma equipe."),

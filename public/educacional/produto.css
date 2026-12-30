@@ -281,3 +281,10 @@ figure { margin: 0; }
 .prints img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 16px 36px -18px rgba(10,22,40,.55), 0 0 0 1px var(--line); }
 .prints figcaption { font-size: 14.5px; margin-top: 10px; color: var(--ink-2); font-weight: 600; }
 @media (max-width: 720px) { .lista-faz, .prints { grid-template-columns: 1fr; } }
+
+/* aviso do kit nas planilhas que vêm nele (30/12/2026) */
+.kit-aviso { display: grid; grid-template-columns: 1fr auto; gap: 24px 40px; align-items: center; padding: 32px 36px; border-radius: 14px; background: #FFF4EC; box-shadow: 0 0 0 1px #F7D2B8; }
+.kit-aviso h2 { margin: 6px 0 10px; }
+.kit-aviso p { margin: 0; color: var(--ink-2); max-width: 620px; }
+.kit-aviso-acao { display: grid; gap: 12px; justify-items: center; }
+@media (max-width: 720px) { .kit-aviso { grid-template-columns: 1fr; padding: 24px 22px; } .kit-aviso-acao { justify-items: stretch; text-align: center; } }

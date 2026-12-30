@@ -38,7 +38,7 @@ def _base(slug, area, nome, curto, tipo, codigo, preco, pasta, resumo, descricao
 
 
 _NAO_SUBST = "O material informa e não substitui o contador nem o advogado."
-_FAQ_EXCEL = ("Funciona no Google Planilhas?", "A planilha foi feita e conferida no Excel. Ela não foi testada no Google Planilhas.")
+_FAQ_EXCEL = ("Funciona no Google Planilhas ou no celular?", "A planilha foi feita e conferida no Excel do computador. Ela não foi testada no Google Planilhas nem no app do celular. Para preencher, use o Excel no computador.")
 _FAQ_FORMULA = ("Preciso saber mexer em fórmulas?", "Não. Você preenche os campos indicados no manual, e as contas se fazem sozinhas.")
 
 NOVOS = []

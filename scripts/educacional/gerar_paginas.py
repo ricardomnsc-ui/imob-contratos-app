@@ -181,7 +181,21 @@ def b_recebe_lista(b):
 BLOCOS = {"prints": b_prints, "recebe_lista": b_recebe_lista, "cards": b_cards, "texto": b_texto, "conta": b_conta, "recebe": b_recebe, "quem": b_quem, "linha": b_linha,
           "chips": b_chips, "paginas": b_paginas, "partes": b_partes, "alerta": b_alerta, "par": b_par, "casos": b_casos, "papel": b_papel,
           "abas": b_abas}
-COM_PRODUTO = {"video": b_video}  # blocos que precisam do produto (botão de compra)
+KIT_MEMBROS = ("planilha-crm", "planilha-financeira", "planilha-meta-e-vgv-2027", "planilha-locacao")
+
+
+def b_kit(b, p):
+    k = next(x for x in PRODUTOS if x["slug"] == "kit-planilhas-do-corretor")
+    soma = sum(int(x["preco"].replace("R$", "").strip()) for x in PRODUTOS if x["slug"] in KIT_MEMBROS)
+    return (f'<div class="kit-aviso"><div><span class="olho">Kit Planilhas do Corretor</span>'
+            f'<h2>Esta planilha e mais três por {k["preco"]}</h2>'
+            f'<p>CRM, Financeira, Meta e VGV 2027 e Carteira de Locação, cada uma com o seu manual. '
+            f'Compradas separadas, as quatro saem por R$ {soma}. No kit, {k["preco"]}, pagamento único.</p></div>'
+            f'<div class="kit-aviso-acao"><a class="btn btn-acao" href="{k["checkout"]}" data-produto="{k["slug"]}" rel="noopener">Comprar o kit por {k["preco"]}</a>'
+            f'<a class="link-mais" href="/educacional/{k["slug"]}/">Ver o que vem no kit</a></div></div>')
+
+
+COM_PRODUTO = {"video": b_video, "kit": b_kit}  # blocos que precisam do produto (botão de compra)
 
 
 # ------------------------------------------------------------------ partes fixas
@@ -267,7 +281,10 @@ def pagina(p):
     og = p["card"]["img"]
     blocos = ""
     fundo = False
-    for b in p["blocos"]:
+    lista = list(p["blocos"])
+    if p["slug"] in KIT_MEMBROS:
+        lista.insert(min(2, len(lista)), {"tipo": "kit"})
+    for b in lista:
         extra = " catalogo" if fundo else ""
         corpo = COM_PRODUTO[b["tipo"]](b, p) if b["tipo"] in COM_PRODUTO else BLOCOS[b["tipo"]](b)
         blocos += f'<section class="secao{extra} b-{b["tipo"]}"><div class="wrap">{corpo}</div></section>\n'
@@ -464,6 +481,22 @@ def bloco_ramos():
     return cards
 
 
+CURTO_RAMO = {"Lojas de carros": "carros"}
+
+
+def bloco_faixa():
+    ps = [p for p in PRODUTOS if p["status"] == "venda"]
+    n_kit = sum(1 for p in ps if p["nome"].startswith("Kit"))
+    n_pl = sum(1 for p in ps if e_planilha(p) and not p["nome"].startswith("Kit"))
+    n_bk = len(ps) - n_pl - n_kit
+    nomes = [CURTO_RAMO.get(r["nome"], r["nome"].lower()) for r in RAMOS]
+    lista = ", ".join(nomes[:-1]) + " e " + nomes[-1]
+    return (f'    <div><strong>{len(RAMOS)} ramos</strong><span>{E(lista)}</span></div>\n'
+            f'    <div><strong>{n_pl} planilhas</strong><span>para Excel, com manual</span></div>\n'
+            f'    <div><strong>{n_bk} books</strong><span>em PDF, para ler no celular ou imprimir</span></div>\n'
+            f'    <div><strong>{n_kit} kits</strong><span>contratos, planilhas, locação e temporada</span></div>\n')
+
+
 def atualiza_vitrine():
     caminho = os.path.join(PUBLIC, "educacional", "index.html")
     s = open(caminho, encoding="utf-8").read()
@@ -472,7 +505,8 @@ def atualiza_vitrine():
     s = s[:i] + "\n" + tabela_links() + s[j:]
     grupos, opcoes = bloco_outras()
     for (a, b), novo in (((("<!-- OUTRAS:inicio -->", "<!-- OUTRAS:fim -->")), grupos), ((("<!-- OPCOES:inicio -->", "<!-- OPCOES:fim -->")), opcoes),
-                         ((("<!-- RAMOS:inicio -->", "<!-- RAMOS:fim -->")), bloco_ramos())):
+                         ((("<!-- RAMOS:inicio -->", "<!-- RAMOS:fim -->")), bloco_ramos()),
+                         ((("<!-- FAIXA:inicio -->", "<!-- FAIXA:fim -->")), bloco_faixa())):
         i, j = s.index(a) + len(a), s.index(b)
         s = s[:i] + "\n" + novo + "    " + s[j:]
     open(caminho, "w", encoding="utf-8").write(s)
